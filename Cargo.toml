@@ -24,7 +24,7 @@ thiserror = "2"
 cudarc = { version = "0.19.10", default-features = false, features = ["std", "driver", "nvrtc", "fallback-dynamic-loading", "cuda-version-from-build-system"], optional = true }
 rand = "0.9"
 rand_pcg = "0.9"
-rand_distr = "0.5"
+rand_distr = "0.6"
 
 [dev-dependencies]
 criterion = "0.5"

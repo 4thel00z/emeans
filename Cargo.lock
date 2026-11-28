@@ -487,7 +487,7 @@ dependencies = [
  "num-traits",
  "oneshot",
  "rand 0.10.4",
- "rand_distr 0.6.0",
+ "rand_distr",
  "serde",
  "spin",
 ]
@@ -703,7 +703,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "num-traits",
  "rand 0.10.4",
- "rand_distr 0.6.0",
+ "rand_distr",
  "serde",
  "smallvec",
  "spin",
@@ -2180,7 +2180,7 @@ dependencies = [
  "ndarray 0.16.1",
  "ndarray-npy",
  "rand 0.9.5",
- "rand_distr 0.5.1",
+ "rand_distr",
  "rand_pcg 0.9.0",
  "serde_json",
  "thiserror 2.0.21",
@@ -4448,16 +4448,6 @@ name = "rand_core"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
-
-[[package]]
-name = "rand_distr"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a8615d50dcf34fa31f7ab52692afec947c4dd0ab803cc87cb3b0b4570ff7463"
-dependencies = [
- "num-traits",
- "rand 0.9.5",
-]
 
 [[package]]
 name = "rand_distr"
