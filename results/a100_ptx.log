@@ -1,0 +1,742 @@
+[2026-11-28T12:48:23.641081Z]          || INFO: Scheduling emeans-ptx-a100 (id: 54787a80-80a0-40a1-a34b-beb72e6bdf8c.1)
+[2026-11-28T12:48:23.823419Z]          || INFO: emeans-ptx-a100 was assigned to an agent
+INFO: image already found, skipping pull phase: <cluster image>
+INFO: copying files to container: /
+INFO: copying files to container: /run/scheduler
+INFO: copying files to container: /
+INFO: copying files to container: /
+INFO: copying files to container: /
+[2026-11-28T12:48:24.484010Z]          || INFO: Resources for emeans-ptx-a100 have started
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-80GB, 81920 MiB, 580.178.04
+== tests
+-- ptx_toolchain
+test ptx_scale_add_matches_burn ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+-- ptx_stats
+test cluster_stats_matches_f64_reference_across_shapes ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+-- ptx_assign
+test identical_rows_and_centroids_give_zero_margin_and_lowest_index ... ok
+test mma_tile_matches_host_dot_products_and_async_matches_plain ... ok
+test top2_matches_host_reference ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+-- ptx_kernels
+test apply_splits_matches_host ... ok
+test finalize_matches_host ... ok
+test gather_ids_and_advance_step ... ok
+test objective_matches_host ... ok
+test prep_centroids_matches_host ... ok
+test update_matches_host_ema ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.66s
+-- ptx_train
+test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+  epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+l2_small: ptx 246812.44 python 246982.86 ratio 0.99931 splits 13 (python 14)
+  epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+  epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+d=1000 k=17 spherical=false: ptx 1919607.625 burn 1919597.750 ratio 1.00001 splits 5 vs 5
+test ptx_properties_hold ... ok
+test ptx_same_seed_same_result_bitwise ... ok
+test ptx_variants_train ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.31s
+== sanitizers
+-- ptx_stats memcheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.63s
+========= ERROR SUMMARY: 0 errors
+-- ptx_stats racecheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.51s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- ptx_stats synccheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+========= ERROR SUMMARY: 0 errors
+-- ptx_stats initcheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+========= ERROR SUMMARY: 0 errors
+-- ptx_assign memcheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+========= ERROR SUMMARY: 0 errors
+-- ptx_assign racecheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.80s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- ptx_assign synccheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+========= ERROR SUMMARY: 0 errors
+-- ptx_assign initcheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+========= ERROR SUMMARY: 0 errors
+-- ptx_kernels memcheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s
+========= ERROR SUMMARY: 0 errors
+-- ptx_kernels racecheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.72s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- ptx_kernels synccheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s
+========= ERROR SUMMARY: 0 errors
+-- ptx_kernels initcheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
+========= ERROR SUMMARY: 0 errors
+== launch overhead
+ptx launch: 2.90 us per launch (20000 launches, tiny kernel)
+cuda graph: 1.51 us per kernel node (1000 nodes x 50 replays)
+burn op: 7.24 us per tiny tensor op
+== stats bench
+ptx cluster_stats removal=false: 0.495 ms per batch of 65536 rows, d=1024, k=1000
+ptx cluster_stats removal=true: 0.582 ms per batch of 65536 rows, d=1024, k=1000
+burn one-hot path removal=false: 8.622 ms per batch
+burn one-hot path removal=true: 16.305 ms per batch
+ptx cluster_stats removal=false: 2.240 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 2.677 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=false: 8.968 ms per batch of 262144 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 13.228 ms per batch of 262144 rows, d=1024, k=10000
+== assign bench
+assign Plain k=10 batch=65536 d=1024: 0.172 ms, 7.8 useful TFLOP/s, 780 GB/s of x (bf16, f32 accumulate)
+assign Async k=10 batch=65536 d=1024: 0.163 ms, 8.2 useful TFLOP/s, 821 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10 batch=65536 d=1024: 0.167 ms, 8.1 useful TFLOP/s, 806 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10 batch=65536 d=1024: 0.109 ms, 12.3 useful TFLOP/s, 1230 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10 batch=65536 d=1024: 0.134 ms, 10.0 useful TFLOP/s, 1004 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10 batch=65536 d=1024: 0.138 ms, 9.7 useful TFLOP/s, 971 GB/s of x (bf16, f32 accumulate)
+assign Plain k=50 batch=65536 d=1024: 0.172 ms, 38.9 useful TFLOP/s, 778 GB/s of x (bf16, f32 accumulate)
+assign Async k=50 batch=65536 d=1024: 0.164 ms, 40.9 useful TFLOP/s, 817 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=50 batch=65536 d=1024: 0.167 ms, 40.1 useful TFLOP/s, 802 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=50 batch=65536 d=1024: 0.109 ms, 61.6 useful TFLOP/s, 1232 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=50 batch=65536 d=1024: 0.135 ms, 49.5 useful TFLOP/s, 991 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=50 batch=65536 d=1024: 0.138 ms, 48.7 useful TFLOP/s, 974 GB/s of x (bf16, f32 accumulate)
+assign Plain k=100 batch=65536 d=1024: 0.334 ms, 40.2 useful TFLOP/s, 402 GB/s of x (bf16, f32 accumulate)
+assign Async k=100 batch=65536 d=1024: 0.317 ms, 42.4 useful TFLOP/s, 424 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=100 batch=65536 d=1024: 0.325 ms, 41.3 useful TFLOP/s, 413 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=100 batch=65536 d=1024: 0.207 ms, 64.8 useful TFLOP/s, 648 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=100 batch=65536 d=1024: 0.254 ms, 52.8 useful TFLOP/s, 528 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=100 batch=65536 d=1024: 0.254 ms, 52.7 useful TFLOP/s, 527 GB/s of x (bf16, f32 accumulate)
+assign Plain k=1000 batch=65536 d=1024: 2.463 ms, 54.5 useful TFLOP/s, 54 GB/s of x (bf16, f32 accumulate)
+assign Async k=1000 batch=65536 d=1024: 2.024 ms, 66.3 useful TFLOP/s, 66 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=1000 batch=65536 d=1024: 2.083 ms, 64.4 useful TFLOP/s, 64 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=1000 batch=65536 d=1024: 1.435 ms, 93.5 useful TFLOP/s, 94 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=1000 batch=65536 d=1024: 1.545 ms, 86.9 useful TFLOP/s, 87 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=1000 batch=65536 d=1024: 1.597 ms, 84.0 useful TFLOP/s, 84 GB/s of x (bf16, f32 accumulate)
+assign Plain k=10000 batch=65536 d=1024: 22.824 ms, 58.8 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+assign Async k=10000 batch=65536 d=1024: 21.808 ms, 61.5 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10000 batch=65536 d=1024: 21.820 ms, 61.5 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10000 batch=65536 d=1024: 14.410 ms, 93.1 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10000 batch=65536 d=1024: 15.491 ms, 86.6 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10000 batch=65536 d=1024: 15.044 ms, 89.2 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+== ncu tensor pipe
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+##### variant plaink64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.846
+setup_s=0.114
+train_s=0.035
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.646
+setup_s=0.104
+train_s=0.035
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.639
+setup_s=0.108
+train_s=0.015
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.640
+setup_s=0.105
+train_s=0.015
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.622
+setup_s=0.102
+train_s=0.013
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.652
+setup_s=0.101
+train_s=0.013
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.625
+setup_s=0.108
+train_s=0.037
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.632
+setup_s=0.111
+train_s=0.036
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.615
+setup_s=0.101
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.600
+setup_s=0.053
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.611
+setup_s=0.050
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.252
+setup_s=2.780
+train_s=0.208
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.365
+setup_s=2.918
+train_s=0.210
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+##### variant async2k64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.542
+setup_s=0.103
+train_s=0.029
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.534
+setup_s=0.106
+train_s=0.034
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.570
+setup_s=0.109
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.567
+setup_s=0.107
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.573
+setup_s=0.109
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.579
+setup_s=0.109
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.574
+setup_s=0.109
+train_s=0.033
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.553
+setup_s=0.113
+train_s=0.032
+batch=2048 alpha0=0.2642
+objective=21099.67
+splits=1343
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.556
+setup_s=0.054
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.559
+setup_s=0.054
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.553
+setup_s=0.053
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.273
+setup_s=2.832
+train_s=0.217
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.531
+setup_s=2.872
+train_s=0.214
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+##### variant deep3k64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.530
+setup_s=0.108
+train_s=0.029
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.543
+setup_s=0.108
+train_s=0.034
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.583
+setup_s=0.108
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.566
+setup_s=0.111
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.550
+setup_s=0.101
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.561
+setup_s=0.110
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.567
+setup_s=0.117
+train_s=0.033
+batch=2048 alpha0=0.2642
+objective=21106.85
+splits=1357
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.561
+setup_s=0.110
+train_s=0.033
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.541
+setup_s=0.053
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.555
+setup_s=0.054
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.552
+setup_s=0.054
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.270
+setup_s=3.052
+train_s=0.214
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.272
+setup_s=2.912
+train_s=0.219
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+##### variant async
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.541
+setup_s=0.111
+train_s=0.029
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.518
+setup_s=0.102
+train_s=0.035
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.616
+setup_s=0.101
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.555
+setup_s=0.112
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.548
+setup_s=0.104
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.562
+setup_s=0.105
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.560
+setup_s=0.109
+train_s=0.034
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.556
+setup_s=0.110
+train_s=0.034
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.550
+setup_s=0.052
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.542
+setup_s=0.051
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.567
+setup_s=0.056
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+##### variant deep4
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.564
+setup_s=0.104
+train_s=0.034
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.565
+setup_s=0.102
+train_s=0.034
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.555
+setup_s=0.100
+train_s=0.015
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.578
+setup_s=0.102
+train_s=0.014
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.555
+setup_s=0.104
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.565
+setup_s=0.104
+train_s=0.012
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.573
+setup_s=0.112
+train_s=0.034
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.571
+setup_s=0.113
+train_s=0.034
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.556
+setup_s=0.053
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.544
+setup_s=0.052
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.539
+setup_s=0.052
+train_s=0.019
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+##### variant plain
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.554
+setup_s=0.103
+train_s=0.036
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.568
+setup_s=0.104
+train_s=0.036
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.549
+setup_s=0.103
+train_s=0.016
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.559
+setup_s=0.105
+train_s=0.016
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.565
+setup_s=0.107
+train_s=0.014
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.569
+setup_s=0.104
+train_s=0.014
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.555
+setup_s=0.112
+train_s=0.048
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.554
+setup_s=0.112
+train_s=0.048
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.557
+setup_s=0.088
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.552
+setup_s=0.054
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.561
+setup_s=0.052
+train_s=0.018
+batch=16384 alpha0=1.0000
+objective=12761730.00
+splits=121
+== burn path for comparison
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo emeans
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.557
+train_s=0.872
+batch=2048 alpha0=1.0000
+objective=27716.05
+splits=74
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.275
+train_s=4.599
+batch=65536 alpha0=1.0000
+objective=1023220352.00
+splits=536
+== python baseline
+python n=30393 d=1024 k=50 epochs=5.0 spherical=True gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=17.473 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+run=1 train_s=0.036 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+run=2 train_s=0.034 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+python n=200000 d=64 k=500 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=5.508 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+run=1 train_s=0.029 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+run=2 train_s=0.028 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+python n=1000000 d=1024 k=1000 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=4.039 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+run=1 train_s=0.171 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+run=2 train_s=0.156 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+FINISHED
+[2026-11-28T12:56:56.864359Z]          || INFO: resources exited successfully with a zero exit code
+[2026-11-28T12:56:56.871612Z]          || INFO: emeans-ptx-a100 was terminated: allocation stopped early after all resources exited: resources exited successfully with a zero exit code

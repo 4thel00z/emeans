@@ -1,0 +1,70 @@
+== /tmp/ptxout5/assign_top2_async_d1024.ptx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, 416 bytes cmem[0]
+     16 HMMA.16816.F32.BF16
+      8 LDGSTS.E.BYPASS.128
+     10 LDSM.16.M88.4
+== /tmp/ptxout5/assign_top2_deep3k64_d1024.ptx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, 416 bytes cmem[0]
+     32 HMMA.16816.F32.BF16
+     24 LDGSTS.E.BYPASS.128
+     20 LDSM.16.M88.4
+== /tmp/ptxout5/assign_top2_deep4_d1024.ptx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, 416 bytes cmem[0]
+     16 HMMA.16816.F32.BF16
+     16 LDGSTS.E.BYPASS.128
+     10 LDSM.16.M88.4
+== /tmp/ptxout5/assign_top2_plaink64_d1024.ptx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 86 registers, 416 bytes cmem[0]
+     32 HMMA.16816.F32.BF16
+     20 LDSM.16.M88.4
+== /tmp/ptxout5/assign_top2_async2k64_d1024.ptx
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, 416 bytes cmem[0]
+     32 HMMA.16816.F32.BF16
+     16 LDGSTS.E.BYPASS.128
+     20 LDSM.16.M88.4
+== ptx_stats memcheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.43s
+========= ERROR SUMMARY: 0 errors
+== ptx_stats racecheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 84.51s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== ptx_stats synccheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+========= ERROR SUMMARY: 0 errors
+== ptx_stats initcheck
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+========= ERROR SUMMARY: 0 errors
+== ptx_assign memcheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+========= ERROR SUMMARY: 0 errors
+== ptx_assign racecheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 70.71s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== ptx_assign synccheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+========= ERROR SUMMARY: 0 errors
+== ptx_assign initcheck
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+========= ERROR SUMMARY: 0 errors
+== ptx_kernels memcheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+========= ERROR SUMMARY: 0 errors
+== ptx_kernels racecheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.78s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== ptx_kernels synccheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+========= ERROR SUMMARY: 0 errors
+== ptx_kernels initcheck
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+========= ERROR SUMMARY: 0 errors
+== ptx_train memcheck
+test ptx_final_objective_within_one_percent_of_python ... FAILED
+test ptx_properties_hold ... FAILED
+test ptx_same_seed_same_result_bitwise ... FAILED
+FINISHED

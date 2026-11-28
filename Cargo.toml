@@ -1,0 +1,65 @@
+[package]
+name = "emeans-gpu"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Mini-batch k-means with revival (e-means) on Burn (CPU, wgpu, CUDA) and hand-written PTX tensor-core kernels"
+repository = "https://github.com/4thel00z/emeans"
+readme = "README.md"
+keywords = ["kmeans", "clustering", "gpu", "cuda", "embeddings"]
+categories = ["science", "algorithms", "mathematics"]
+exclude = ["results/", "scripts/", "TASK.md", ".github/"]
+
+[features]
+default = ["flex"]
+flex = ["burn-tensor/flex"]
+wgpu = ["burn-tensor/wgpu"]
+cuda = ["burn-tensor/cuda", "dep:cudarc"]
+fusion = ["burn-tensor/fusion"]
+
+[dependencies]
+burn-tensor = { version = "=0.22.1", default-features = false, features = ["std"] }
+thiserror = "2"
+cudarc = { version = "0.19.10", default-features = false, features = ["std", "driver", "nvrtc", "fallback-dynamic-loading", "cuda-version-from-build-system"], optional = true }
+rand = "0.9"
+rand_pcg = "0.9"
+rand_distr = "0.5"
+
+[dev-dependencies]
+criterion = "0.5"
+ndarray-npy = "0.9"
+serde_json = "1"
+ndarray = "0.16"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[[bench]]
+name = "emeans"
+harness = false
+
+[[example]]
+name = "ptx_launch"
+required-features = ["cuda"]
+
+[[example]]
+name = "dump_ptx"
+required-features = ["cuda"]
+
+[[example]]
+name = "ptx_stats_bench"
+required-features = ["cuda"]
+
+[[example]]
+name = "ptx_assign_bench"
+required-features = ["cuda"]

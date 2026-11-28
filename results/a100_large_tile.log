@@ -1,0 +1,1005 @@
+Launched command (id: b46e1003-dfa5-4336-a6cb-d86d38c14906, name: emeans-ptx-a100).
+[2026-11-28T19:42:58.232524Z]          || INFO: Scheduling emeans-ptx-a100 (id: b46e1003-dfa5-4336-a6cb-d86d38c14906.1)
+[2026-11-28T19:42:58.438278Z]          || INFO: emeans-ptx-a100 was assigned to an agent
+[2026-11-28T19:42:58.439739Z] 6c39b5d3 || INFO: image already found, skipping pull phase: <cluster image>
+[2026-11-28T19:42:58.450387Z] 6c39b5d3 || INFO: copying files to container: /
+[2026-11-28T19:42:58.459576Z] 6c39b5d3 || INFO: copying files to container: /run/scheduler
+[2026-11-28T19:42:58.469882Z] 6c39b5d3 || INFO: copying files to container: /
+[2026-11-28T19:42:58.480604Z] 6c39b5d3 || INFO: copying files to container: /
+[2026-11-28T19:42:58.489634Z] 6c39b5d3 || INFO: copying files to container: /
+[2026-11-28T19:42:59.207636Z]          || INFO: Resources for emeans-ptx-a100 have started
+[2026-11-28T19:43:00.301922Z] 6c39b5d3 || WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-11-28T19:43:00.403220Z] 6c39b5d3 || 
+[2026-11-28T19:43:00.403266Z] 6c39b5d3 || [notice] A new release of pip is available: 25.0.1 -> 26.3
+[2026-11-28T19:43:00.403276Z] 6c39b5d3 || [notice] To update, run: pip install --upgrade pip
+[2026-11-28T19:43:00.680004Z] 6c39b5d3 || + test -f /run/scheduler/dynamic-tcd-startup-hook.sh
+[2026-11-28T19:43:00.680078Z] 6c39b5d3 || + test -f startup-hook.sh
+[2026-11-28T19:43:00.680087Z] 6c39b5d3 || + set +x
+[2026-11-28T19:43:00.743970Z] 6c39b5d3 || name, memory.total [MiB], driver_version
+[2026-11-28T19:43:00.744038Z] 6c39b5d3 || NVIDIA A100-SXM4-80GB, 81920 MiB, 580.178.04
+[2026-11-28T19:43:00.757023Z] 6c39b5d3 || == tests
+[2026-11-28T19:43:00.757073Z] 6c39b5d3 || -- ptx_toolchain
+[2026-11-28T19:43:04.405624Z] 6c39b5d3 || test ptx_scale_add_matches_burn ... ok
+[2026-11-28T19:43:04.405686Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
+[2026-11-28T19:43:04.477525Z] 6c39b5d3 || -- ptx_stats
+[2026-11-28T19:43:05.557486Z] 6c39b5d3 || test cluster_stats_matches_f64_reference_across_shapes ... ok
+[2026-11-28T19:43:05.557552Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+[2026-11-28T19:43:05.559539Z] 6c39b5d3 || -- ptx_assign
+[2026-11-28T19:43:20.464128Z] 6c39b5d3 || test identical_rows_and_centroids_give_zero_margin_and_lowest_index ... ok
+[2026-11-28T19:43:20.464184Z] 6c39b5d3 || test mma_tile_matches_host_dot_products_and_async_matches_plain ... ok
+[2026-11-28T19:43:20.464192Z] 6c39b5d3 || test top2_matches_host_reference ... ok
+[2026-11-28T19:43:20.464197Z] 6c39b5d3 || test twins_across_warps_and_tiles_resolve_to_the_lowest_index ... ok
+[2026-11-28T19:43:20.464203Z] 6c39b5d3 || test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.67s
+[2026-11-28T19:43:20.466184Z] 6c39b5d3 || -- ptx_kernels
+[2026-11-28T19:43:23.082939Z] 6c39b5d3 || test apply_splits_matches_host ... ok
+[2026-11-28T19:43:23.082995Z] 6c39b5d3 || test finalize_matches_host ... ok
+[2026-11-28T19:43:23.083002Z] 6c39b5d3 || test gather_ids_and_advance_step ... ok
+[2026-11-28T19:43:23.083010Z] 6c39b5d3 || test objective_matches_host ... ok
+[2026-11-28T19:43:23.083016Z] 6c39b5d3 || test prep_centroids_matches_host ... ok
+[2026-11-28T19:43:23.083021Z] 6c39b5d3 || test update_matches_host_ema ... ok
+[2026-11-28T19:43:23.083026Z] 6c39b5d3 || test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+[2026-11-28T19:43:23.085013Z] 6c39b5d3 || -- ptx_train
+[2026-11-28T19:43:31.062672Z] 6c39b5d3 || test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+[2026-11-28T19:43:31.062749Z] 6c39b5d3 ||   epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+[2026-11-28T19:43:31.062760Z] 6c39b5d3 || l2_small: ptx 246812.45 python 246982.86 ratio 0.99931 splits 13 (python 14)
+[2026-11-28T19:43:31.062769Z] 6c39b5d3 ||   epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+[2026-11-28T19:43:31.062776Z] 6c39b5d3 || l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+[2026-11-28T19:43:31.062784Z] 6c39b5d3 ||   epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+[2026-11-28T19:43:31.062792Z] 6c39b5d3 || test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+[2026-11-28T19:43:31.062800Z] 6c39b5d3 || d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+[2026-11-28T19:43:31.062807Z] 6c39b5d3 || d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+[2026-11-28T19:43:31.062814Z] 6c39b5d3 || d=1000 k=17 spherical=false: ptx 1919607.500 burn 1919597.875 ratio 1.00001 splits 5 vs 5
+[2026-11-28T19:43:31.062822Z] 6c39b5d3 || test ptx_properties_hold ... ok
+[2026-11-28T19:43:31.062829Z] 6c39b5d3 || test ptx_same_seed_same_result_bitwise ... ok
+[2026-11-28T19:43:31.062836Z] 6c39b5d3 || test ptx_variants_train ... ok
+[2026-11-28T19:43:31.062843Z] 6c39b5d3 || test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.44s
+[2026-11-28T19:43:31.148109Z] 6c39b5d3 || -- ptx_train with big2k64
+[2026-11-28T19:43:34.722018Z] 6c39b5d3 || test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+[2026-11-28T19:43:34.722080Z] 6c39b5d3 ||   epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+[2026-11-28T19:43:34.722089Z] 6c39b5d3 || l2_small: ptx 246812.45 python 246982.86 ratio 0.99931 splits 13 (python 14)
+[2026-11-28T19:43:34.722095Z] 6c39b5d3 ||   epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+[2026-11-28T19:43:34.722101Z] 6c39b5d3 || l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+[2026-11-28T19:43:34.722107Z] 6c39b5d3 ||   epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+[2026-11-28T19:43:34.722113Z] 6c39b5d3 || test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+[2026-11-28T19:43:34.722120Z] 6c39b5d3 || d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+[2026-11-28T19:43:34.722125Z] 6c39b5d3 || d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+[2026-11-28T19:43:34.722131Z] 6c39b5d3 || d=1000 k=17 spherical=false: ptx 1919607.500 burn 1919597.875 ratio 1.00001 splits 5 vs 5
+[2026-11-28T19:43:34.722137Z] 6c39b5d3 || test ptx_properties_hold ... ok
+[2026-11-28T19:43:34.722144Z] 6c39b5d3 || test ptx_same_seed_same_result_bitwise ... ok
+[2026-11-28T19:43:34.722150Z] 6c39b5d3 || test ptx_variants_train ... ok
+[2026-11-28T19:43:34.722155Z] 6c39b5d3 || test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.46s
+[2026-11-28T19:43:34.814326Z] 6c39b5d3 || -- ptx_train with big3k64
+[2026-11-28T19:43:37.785974Z] 6c39b5d3 || test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+[2026-11-28T19:43:37.786036Z] 6c39b5d3 ||   epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+[2026-11-28T19:43:37.786047Z] 6c39b5d3 || l2_small: ptx 246812.45 python 246982.86 ratio 0.99931 splits 13 (python 14)
+[2026-11-28T19:43:37.786055Z] 6c39b5d3 ||   epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+[2026-11-28T19:43:37.786063Z] 6c39b5d3 || l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+[2026-11-28T19:43:37.786070Z] 6c39b5d3 ||   epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+[2026-11-28T19:43:37.786079Z] 6c39b5d3 || test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+[2026-11-28T19:43:37.786086Z] 6c39b5d3 || d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+[2026-11-28T19:43:37.786093Z] 6c39b5d3 || d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+[2026-11-28T19:43:37.786101Z] 6c39b5d3 || d=1000 k=17 spherical=false: ptx 1919607.500 burn 1919597.875 ratio 1.00001 splits 5 vs 5
+[2026-11-28T19:43:37.786107Z] 6c39b5d3 || test ptx_properties_hold ... ok
+[2026-11-28T19:43:37.786115Z] 6c39b5d3 || test ptx_same_seed_same_result_bitwise ... ok
+[2026-11-28T19:43:37.786121Z] 6c39b5d3 || test ptx_variants_train ... ok
+[2026-11-28T19:43:37.786128Z] 6c39b5d3 || test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s
+[2026-11-28T19:43:37.863702Z] 6c39b5d3 || -- ptx_train with big64n
+[2026-11-28T19:43:40.809049Z] 6c39b5d3 || test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+[2026-11-28T19:43:40.809119Z] 6c39b5d3 ||   epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+[2026-11-28T19:43:40.809130Z] 6c39b5d3 || l2_small: ptx 246812.45 python 246982.86 ratio 0.99931 splits 13 (python 14)
+[2026-11-28T19:43:40.809138Z] 6c39b5d3 ||   epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+[2026-11-28T19:43:40.809145Z] 6c39b5d3 || l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+[2026-11-28T19:43:40.809153Z] 6c39b5d3 ||   epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+[2026-11-28T19:43:40.809161Z] 6c39b5d3 || test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+[2026-11-28T19:43:40.809168Z] 6c39b5d3 || d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+[2026-11-28T19:43:40.809175Z] 6c39b5d3 || d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+[2026-11-28T19:43:40.809183Z] 6c39b5d3 || d=1000 k=17 spherical=false: ptx 1919607.500 burn 1919597.875 ratio 1.00001 splits 5 vs 5
+[2026-11-28T19:43:40.809189Z] 6c39b5d3 || test ptx_properties_hold ... ok
+[2026-11-28T19:43:40.809197Z] 6c39b5d3 || test ptx_same_seed_same_result_bitwise ... ok
+[2026-11-28T19:43:40.809203Z] 6c39b5d3 || test ptx_variants_train ... ok
+[2026-11-28T19:43:40.809210Z] 6c39b5d3 || test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.84s
+[2026-11-28T19:43:40.892815Z] 6c39b5d3 || -- ptx_train with big64n3
+[2026-11-28T19:43:43.827507Z] 6c39b5d3 || test ptx_final_objective_within_one_percent_of_python ... sph_small: ptx 900.08 python 900.37 ratio 0.99968 splits 16 (python 15)
+[2026-11-28T19:43:43.827566Z] 6c39b5d3 ||   epochs ptx [1065.7110267877579, 930.4505239725113, 922.6462166309357, 913.6745775938034, 906.8727189302444]
+[2026-11-28T19:43:43.827574Z] 6c39b5d3 || l2_small: ptx 246812.45 python 246982.86 ratio 0.99931 splits 13 (python 14)
+[2026-11-28T19:43:43.827581Z] 6c39b5d3 ||   epochs ptx [293433.9991760254, 254858.4442138672, 252638.7014312744, 250450.01460266113, 248572.2597503662]
+[2026-11-28T19:43:43.827587Z] 6c39b5d3 || l2_lowd: ptx 54871.11 python 54912.82 ratio 0.99924 splits 25 (python 25)
+[2026-11-28T19:43:43.827592Z] 6c39b5d3 ||   epochs ptx [59540.16691112518, 57279.174525260925, 56445.30100917816, 55878.34207248688, 55377.08676147461]
+[2026-11-28T19:43:43.827599Z] 6c39b5d3 || test ptx_matches_burn_path_at_wide_dimensions ... d=300 k=20 spherical=false: ptx 396754.500 burn 394640.844 ratio 1.00536 splits 4 vs 4
+[2026-11-28T19:43:43.827605Z] 6c39b5d3 || d=300 k=20 spherical=true: ptx 1757.901 burn 1757.896 ratio 1.00000 splits 6 vs 6
+[2026-11-28T19:43:43.827611Z] 6c39b5d3 || d=1024 k=30 spherical=true: ptx 610.920 burn 610.686 ratio 1.00038 splits 28 vs 28
+[2026-11-28T19:43:43.827616Z] 6c39b5d3 || d=1000 k=17 spherical=false: ptx 1919607.500 burn 1919597.875 ratio 1.00001 splits 5 vs 5
+[2026-11-28T19:43:43.827621Z] 6c39b5d3 || test ptx_properties_hold ... ok
+[2026-11-28T19:43:43.827628Z] 6c39b5d3 || test ptx_same_seed_same_result_bitwise ... ok
+[2026-11-28T19:43:43.827633Z] 6c39b5d3 || test ptx_variants_train ... ok
+[2026-11-28T19:43:43.827640Z] 6c39b5d3 || test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s
+[2026-11-28T19:43:43.915093Z] 6c39b5d3 || == sanitizers
+[2026-11-28T19:43:43.915165Z] 6c39b5d3 || -- ptx_stats memcheck
+[2026-11-28T19:43:46.469345Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+[2026-11-28T19:43:46.469407Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:43:46.469532Z] 6c39b5d3 || -- ptx_stats racecheck
+[2026-11-28T19:44:20.933402Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.34s
+[2026-11-28T19:44:20.933459Z] 6c39b5d3 || ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[2026-11-28T19:44:20.933596Z] 6c39b5d3 || -- ptx_stats synccheck
+[2026-11-28T19:44:23.192386Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.12s
+[2026-11-28T19:44:23.192472Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:44:23.193150Z] 6c39b5d3 || -- ptx_stats initcheck
+[2026-11-28T19:44:24.486697Z] 6c39b5d3 || test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+[2026-11-28T19:44:24.486774Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:44:24.487053Z] 6c39b5d3 || -- ptx_assign memcheck
+[2026-11-28T19:44:32.619834Z] 6c39b5d3 || test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.60s
+[2026-11-28T19:44:32.619888Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:44:32.619993Z] 6c39b5d3 || -- ptx_assign racecheck
+[2026-11-28T19:48:34.605805Z] 6c39b5d3 || test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 241.85s
+[2026-11-28T19:48:34.605867Z] 6c39b5d3 || ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[2026-11-28T19:48:34.605993Z] 6c39b5d3 || -- ptx_assign synccheck
+[2026-11-28T19:48:42.408939Z] 6c39b5d3 || test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.89s
+[2026-11-28T19:48:42.408999Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:48:42.409355Z] 6c39b5d3 || -- ptx_assign initcheck
+[2026-11-28T19:48:49.264607Z] 6c39b5d3 || test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.73s
+[2026-11-28T19:48:49.264686Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:48:49.265120Z] 6c39b5d3 || -- ptx_kernels memcheck
+[2026-11-28T19:48:52.155386Z] 6c39b5d3 || test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s
+[2026-11-28T19:48:52.155456Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:48:52.155814Z] 6c39b5d3 || -- ptx_kernels racecheck
+[2026-11-28T19:48:59.249142Z] 6c39b5d3 || test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.96s
+[2026-11-28T19:48:59.249219Z] 6c39b5d3 || ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[2026-11-28T19:48:59.249569Z] 6c39b5d3 || -- ptx_kernels synccheck
+[2026-11-28T19:49:02.124266Z] 6c39b5d3 || test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s
+[2026-11-28T19:49:02.124344Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:49:02.124588Z] 6c39b5d3 || -- ptx_kernels initcheck
+[2026-11-28T19:49:04.570774Z] 6c39b5d3 || test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+[2026-11-28T19:49:04.570826Z] 6c39b5d3 || ========= ERROR SUMMARY: 0 errors
+[2026-11-28T19:49:04.571997Z] 6c39b5d3 || == launch overhead
+[2026-11-28T19:49:06.391751Z] 6c39b5d3 || ptx launch: 2.76 us per launch (20000 launches, tiny kernel)
+[2026-11-28T19:49:06.474117Z] 6c39b5d3 || cuda graph: 1.51 us per kernel node (1000 nodes x 50 replays)
+[2026-11-28T19:49:07.704890Z] 6c39b5d3 || burn op: 7.49 us per tiny tensor op
+[2026-11-28T19:49:07.853446Z] 6c39b5d3 || == stats bench
+[2026-11-28T19:49:10.642833Z] 6c39b5d3 || ptx cluster_stats removal=false: 0.541 ms per batch of 65536 rows, d=1024, k=1000
+[2026-11-28T19:49:10.661153Z] 6c39b5d3 || ptx cluster_stats removal=true: 0.782 ms per batch of 65536 rows, d=1024, k=1000
+[2026-11-28T19:49:14.068270Z] 6c39b5d3 || burn one-hot path removal=false: 8.425 ms per batch
+[2026-11-28T19:49:14.492015Z] 6c39b5d3 || burn one-hot path removal=true: 16.249 ms per batch
+[2026-11-28T19:49:14.610176Z] 6c39b5d3 || ptx cluster_stats removal=false: 2.160 ms per batch of 65536 rows, d=1024, k=10000
+[2026-11-28T19:49:14.685918Z] 6c39b5d3 || ptx cluster_stats removal=true: 3.274 ms per batch of 65536 rows, d=1024, k=10000
+[2026-11-28T19:49:14.963134Z] 6c39b5d3 || ptx cluster_stats removal=false: 8.706 ms per batch of 262144 rows, d=1024, k=10000
+[2026-11-28T19:49:15.345241Z] 6c39b5d3 || ptx cluster_stats removal=true: 16.577 ms per batch of 262144 rows, d=1024, k=10000
+[2026-11-28T19:49:15.730141Z] 6c39b5d3 || == assign bench
+[2026-11-28T19:49:17.202414Z] 6c39b5d3 || assign Plain k=10 batch=65536 d=1024: 0.154 ms, 8.7 useful TFLOP/s, 874 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.205867Z] 6c39b5d3 || assign Async k=10 batch=65536 d=1024: 0.140 ms, 9.6 useful TFLOP/s, 955 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.209535Z] 6c39b5d3 || assign Deep4 k=10 batch=65536 d=1024: 0.150 ms, 9.0 useful TFLOP/s, 897 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.212034Z] 6c39b5d3 || assign PlainK64 k=10 batch=65536 d=1024: 0.098 ms, 13.6 useful TFLOP/s, 1363 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.214769Z] 6c39b5d3 || assign Async2K64 k=10 batch=65536 d=1024: 0.109 ms, 12.3 useful TFLOP/s, 1234 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.217621Z] 6c39b5d3 || assign Deep3K64 k=10 batch=65536 d=1024: 0.113 ms, 11.9 useful TFLOP/s, 1193 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.223480Z] 6c39b5d3 || assign Big2K64 k=10 batch=65536 d=1024: 0.239 ms, 5.6 useful TFLOP/s, 561 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.227919Z] 6c39b5d3 || assign Big3K64 k=10 batch=65536 d=1024: 0.177 ms, 7.6 useful TFLOP/s, 757 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.230265Z] 6c39b5d3 || assign Big64N k=10 batch=65536 d=1024: 0.088 ms, 15.2 useful TFLOP/s, 1518 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.232724Z] 6c39b5d3 || assign Big64N3 k=10 batch=65536 d=1024: 0.092 ms, 14.5 useful TFLOP/s, 1454 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.236692Z] 6c39b5d3 || assign Plain k=50 batch=65536 d=1024: 0.154 ms, 43.6 useful TFLOP/s, 871 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.240161Z] 6c39b5d3 || assign Async k=50 batch=65536 d=1024: 0.141 ms, 47.5 useful TFLOP/s, 949 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.243817Z] 6c39b5d3 || assign Deep4 k=50 batch=65536 d=1024: 0.150 ms, 44.7 useful TFLOP/s, 895 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.246374Z] 6c39b5d3 || assign PlainK64 k=50 batch=65536 d=1024: 0.102 ms, 65.9 useful TFLOP/s, 1318 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.249737Z] 6c39b5d3 || assign Async2K64 k=50 batch=65536 d=1024: 0.135 ms, 49.6 useful TFLOP/s, 992 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.253150Z] 6c39b5d3 || assign Deep3K64 k=50 batch=65536 d=1024: 0.138 ms, 48.6 useful TFLOP/s, 973 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.260360Z] 6c39b5d3 || assign Big2K64 k=50 batch=65536 d=1024: 0.299 ms, 22.4 useful TFLOP/s, 449 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.265766Z] 6c39b5d3 || assign Big3K64 k=50 batch=65536 d=1024: 0.221 ms, 30.4 useful TFLOP/s, 608 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.268220Z] 6c39b5d3 || assign Big64N k=50 batch=65536 d=1024: 0.093 ms, 72.0 useful TFLOP/s, 1440 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.270817Z] 6c39b5d3 || assign Big64N3 k=50 batch=65536 d=1024: 0.099 ms, 67.5 useful TFLOP/s, 1350 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.279210Z] 6c39b5d3 || assign Plain k=100 batch=65536 d=1024: 0.334 ms, 40.2 useful TFLOP/s, 402 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.286680Z] 6c39b5d3 || assign Async k=100 batch=65536 d=1024: 0.316 ms, 42.5 useful TFLOP/s, 425 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.294421Z] 6c39b5d3 || assign Deep4 k=100 batch=65536 d=1024: 0.325 ms, 41.3 useful TFLOP/s, 413 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.299422Z] 6c39b5d3 || assign PlainK64 k=100 batch=65536 d=1024: 0.208 ms, 64.6 useful TFLOP/s, 646 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.305471Z] 6c39b5d3 || assign Async2K64 k=100 batch=65536 d=1024: 0.253 ms, 53.0 useful TFLOP/s, 530 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.311570Z] 6c39b5d3 || assign Deep3K64 k=100 batch=65536 d=1024: 0.255 ms, 52.7 useful TFLOP/s, 527 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.314601Z] 6c39b5d3 || assign Big2K64 k=100 batch=65536 d=1024: 0.117 ms, 114.5 useful TFLOP/s, 1145 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.318178Z] 6c39b5d3 || assign Big3K64 k=100 batch=65536 d=1024: 0.142 ms, 94.8 useful TFLOP/s, 948 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.322545Z] 6c39b5d3 || assign Big64N k=100 batch=65536 d=1024: 0.176 ms, 76.2 useful TFLOP/s, 762 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.327113Z] 6c39b5d3 || assign Big64N3 k=100 batch=65536 d=1024: 0.185 ms, 72.7 useful TFLOP/s, 727 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.390416Z] 6c39b5d3 || assign Plain k=1000 batch=65536 d=1024: 2.586 ms, 51.9 useful TFLOP/s, 52 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.442866Z] 6c39b5d3 || assign Async k=1000 batch=65536 d=1024: 2.272 ms, 59.1 useful TFLOP/s, 59 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.491571Z] 6c39b5d3 || assign Deep4 k=1000 batch=65536 d=1024: 2.089 ms, 64.2 useful TFLOP/s, 64 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.524901Z] 6c39b5d3 || assign PlainK64 k=1000 batch=65536 d=1024: 1.437 ms, 93.4 useful TFLOP/s, 93 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.560233Z] 6c39b5d3 || assign Async2K64 k=1000 batch=65536 d=1024: 1.527 ms, 87.9 useful TFLOP/s, 88 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.596842Z] 6c39b5d3 || assign Deep3K64 k=1000 batch=65536 d=1024: 1.579 ms, 85.0 useful TFLOP/s, 85 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.613486Z] 6c39b5d3 || assign Big2K64 k=1000 batch=65536 d=1024: 0.709 ms, 189.3 useful TFLOP/s, 189 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.632884Z] 6c39b5d3 || assign Big3K64 k=1000 batch=65536 d=1024: 0.830 ms, 161.7 useful TFLOP/s, 162 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.661871Z] 6c39b5d3 || assign Big64N k=1000 batch=65536 d=1024: 1.247 ms, 107.6 useful TFLOP/s, 108 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:17.692252Z] 6c39b5d3 || assign Big64N3 k=1000 batch=65536 d=1024: 1.307 ms, 102.7 useful TFLOP/s, 103 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:18.264017Z] 6c39b5d3 || assign Plain k=10000 batch=65536 d=1024: 22.857 ms, 58.7 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:18.766223Z] 6c39b5d3 || assign Async k=10000 batch=65536 d=1024: 21.812 ms, 61.5 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:19.270965Z] 6c39b5d3 || assign Deep4 k=10000 batch=65536 d=1024: 21.926 ms, 61.2 useful TFLOP/s, 6 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:19.602658Z] 6c39b5d3 || assign PlainK64 k=10000 batch=65536 d=1024: 14.440 ms, 92.9 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:19.962812Z] 6c39b5d3 || assign Async2K64 k=10000 batch=65536 d=1024: 15.662 ms, 85.7 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:20.312359Z] 6c39b5d3 || assign Deep3K64 k=10000 batch=65536 d=1024: 15.103 ms, 88.9 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:20.480376Z] 6c39b5d3 || assign Big2K64 k=10000 batch=65536 d=1024: 7.357 ms, 182.4 useful TFLOP/s, 18 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:20.668155Z] 6c39b5d3 || assign Big3K64 k=10000 batch=65536 d=1024: 8.072 ms, 166.3 useful TFLOP/s, 17 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:20.959149Z] 6c39b5d3 || assign Big64N k=10000 batch=65536 d=1024: 12.643 ms, 106.2 useful TFLOP/s, 11 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:21.267293Z] 6c39b5d3 || assign Big64N3 k=10000 batch=65536 d=1024: 13.371 ms, 100.4 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+[2026-11-28T19:49:21.491877Z] 6c39b5d3 || == ncu tensor pipe
+[2026-11-28T19:49:29.351378Z] 6c39b5d3 || ==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+[2026-11-28T19:49:29.352675Z] 6c39b5d3 || ##### variant plaink64
+[2026-11-28T19:49:29.352816Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:34.376199Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:34.376271Z] 6c39b5d3 || upload_s=0.636
+[2026-11-28T19:49:34.376279Z] 6c39b5d3 || setup_s=0.114
+[2026-11-28T19:49:34.376285Z] 6c39b5d3 || train_s=0.025
+[2026-11-28T19:49:34.376293Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0231 (wait 0.0224, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0153
+[2026-11-28T19:49:34.376300Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:49:34.376305Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:49:34.376312Z] 6c39b5d3 || splits=13
+[2026-11-28T19:49:34.450748Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:35.545890Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:35.545969Z] 6c39b5d3 || upload_s=0.393
+[2026-11-28T19:49:35.545978Z] 6c39b5d3 || setup_s=0.104
+[2026-11-28T19:49:35.545986Z] 6c39b5d3 || train_s=0.025
+[2026-11-28T19:49:35.545994Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0231 (wait 0.0224, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0153
+[2026-11-28T19:49:35.546001Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:49:35.546008Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:49:35.546014Z] 6c39b5d3 || splits=13
+[2026-11-28T19:49:35.615037Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:36.676850Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:36.676930Z] 6c39b5d3 || upload_s=0.377
+[2026-11-28T19:49:36.676939Z] 6c39b5d3 || setup_s=0.105
+[2026-11-28T19:49:36.676947Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:49:36.676956Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0097 (wait 0.0090, download 0.0003, apply 0.0004) tail=0.0003 graph_device=0.0062
+[2026-11-28T19:49:36.676964Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:49:36.676970Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:49:36.676977Z] 6c39b5d3 || splits=61
+[2026-11-28T19:49:36.749226Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:37.818811Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:37.818891Z] 6c39b5d3 || upload_s=0.385
+[2026-11-28T19:49:37.818898Z] 6c39b5d3 || setup_s=0.106
+[2026-11-28T19:49:37.818905Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:49:37.818913Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0097 (wait 0.0090, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0062
+[2026-11-28T19:49:37.818920Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:49:37.818927Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:49:37.818934Z] 6c39b5d3 || splits=61
+[2026-11-28T19:49:37.887150Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:39.028245Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:39.028332Z] 6c39b5d3 || upload_s=0.382
+[2026-11-28T19:49:39.028343Z] 6c39b5d3 || setup_s=0.105
+[2026-11-28T19:49:39.028350Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:49:39.028359Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0094 (wait 0.0087, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0059
+[2026-11-28T19:49:39.028367Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:49:39.028376Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:49:39.028384Z] 6c39b5d3 || splits=184
+[2026-11-28T19:49:39.096610Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:40.198880Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:40.198956Z] 6c39b5d3 || upload_s=0.391
+[2026-11-28T19:49:40.198965Z] 6c39b5d3 || setup_s=0.106
+[2026-11-28T19:49:40.198971Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:49:40.198979Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0095 (wait 0.0087, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0059
+[2026-11-28T19:49:40.198985Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:49:40.198991Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:49:40.198996Z] 6c39b5d3 || splits=184
+[2026-11-28T19:49:40.272134Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:41.449084Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:41.449165Z] 6c39b5d3 || upload_s=0.396
+[2026-11-28T19:49:41.449175Z] 6c39b5d3 || setup_s=0.118
+[2026-11-28T19:49:41.449183Z] 6c39b5d3 || train_s=0.037
+[2026-11-28T19:49:41.449193Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0331 (wait 0.0314, download 0.0004, apply 0.0013) tail=0.0026 graph_device=0.0210
+[2026-11-28T19:49:41.449200Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:49:41.449207Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:49:41.449214Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:49:41.519258Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:49:42.670986Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:49:42.671065Z] 6c39b5d3 || upload_s=0.384
+[2026-11-28T19:49:42.671074Z] 6c39b5d3 || setup_s=0.119
+[2026-11-28T19:49:42.671081Z] 6c39b5d3 || train_s=0.037
+[2026-11-28T19:49:42.671088Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0003 revive=0.0331 (wait 0.0314, download 0.0004, apply 0.0013) tail=0.0026 graph_device=0.0210
+[2026-11-28T19:49:42.671094Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:49:42.671100Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:49:42.671106Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:49:42.741276Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:49:44.091103Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:49:44.091178Z] 6c39b5d3 || upload_s=0.408
+[2026-11-28T19:49:44.091188Z] 6c39b5d3 || setup_s=0.119
+[2026-11-28T19:49:44.091196Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:49:44.091206Z] 6c39b5d3 || host_s order=0.0014 upload=0.0007 capture=0.0002 revive=0.0099 (wait 0.0092, download 0.0003, apply 0.0002) tail=0.0004 graph_device=0.0068
+[2026-11-28T19:49:44.091213Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:49:44.091221Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:49:44.091228Z] 6c39b5d3 || splits=121
+[2026-11-28T19:49:44.182757Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:49:45.152560Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:49:45.152640Z] 6c39b5d3 || upload_s=0.382
+[2026-11-28T19:49:45.152648Z] 6c39b5d3 || setup_s=0.055
+[2026-11-28T19:49:45.152655Z] 6c39b5d3 || train_s=0.016
+[2026-11-28T19:49:45.152663Z] 6c39b5d3 || host_s order=0.0014 upload=0.0006 capture=0.0002 revive=0.0105 (wait 0.0098, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:49:45.152669Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:49:45.152676Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:49:45.152682Z] 6c39b5d3 || splits=121
+[2026-11-28T19:49:45.240222Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:49:46.197259Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:49:46.197439Z] 6c39b5d3 || upload_s=0.385
+[2026-11-28T19:49:46.197451Z] 6c39b5d3 || setup_s=0.052
+[2026-11-28T19:49:46.197459Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:49:46.197468Z] 6c39b5d3 || host_s order=0.0013 upload=0.0004 capture=0.0002 revive=0.0100 (wait 0.0093, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:49:46.197476Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:49:46.197571Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:49:46.197579Z] 6c39b5d3 || splits=121
+[2026-11-28T19:49:46.288152Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:50:25.444613Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:50:25.444668Z] 6c39b5d3 || upload_s=3.191
+[2026-11-28T19:50:25.444675Z] 6c39b5d3 || setup_s=3.058
+[2026-11-28T19:50:25.444681Z] 6c39b5d3 || train_s=0.199
+[2026-11-28T19:50:25.444689Z] 6c39b5d3 || host_s order=0.0068 upload=0.0024 capture=0.0002 revive=0.1656 (wait 0.1644, download 0.0004, apply 0.0005) tail=0.0064 graph_device=0.1309
+[2026-11-28T19:50:25.444694Z] 6c39b5d3 || step_phase gather 0.0072 ms
+[2026-11-28T19:50:25.444700Z] 6c39b5d3 || step_phase prep 0.0102 ms
+[2026-11-28T19:50:25.444705Z] 6c39b5d3 || step_phase assign 1.3846 ms
+[2026-11-28T19:50:25.444724Z] 6c39b5d3 || step_phase objective 0.0706 ms
+[2026-11-28T19:50:25.444729Z] 6c39b5d3 || step_phase stats 1.2411 ms
+[2026-11-28T19:50:25.444734Z] 6c39b5d3 || step_phase update 0.0255 ms
+[2026-11-28T19:50:25.444740Z] 6c39b5d3 || step_phase advance 0.0066 ms
+[2026-11-28T19:50:25.444745Z] 6c39b5d3 || step_phase total 2.7457 ms over 20 steps
+[2026-11-28T19:50:25.444749Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:50:25.444755Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:50:25.444760Z] 6c39b5d3 || splits=531
+[2026-11-28T19:50:25.512753Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:50:50.127437Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:50:50.127502Z] 6c39b5d3 || upload_s=3.296
+[2026-11-28T19:50:50.127511Z] 6c39b5d3 || setup_s=2.968
+[2026-11-28T19:50:50.127519Z] 6c39b5d3 || train_s=0.200
+[2026-11-28T19:50:50.127528Z] 6c39b5d3 || host_s order=0.0063 upload=0.0022 capture=0.0002 revive=0.1654 (wait 0.1642, download 0.0004, apply 0.0005) tail=0.0080 graph_device=0.1310
+[2026-11-28T19:50:50.127535Z] 6c39b5d3 || step_phase gather 0.0093 ms
+[2026-11-28T19:50:50.127542Z] 6c39b5d3 || step_phase prep 0.0121 ms
+[2026-11-28T19:50:50.127549Z] 6c39b5d3 || step_phase assign 1.5899 ms
+[2026-11-28T19:50:50.127555Z] 6c39b5d3 || step_phase objective 0.0824 ms
+[2026-11-28T19:50:50.127562Z] 6c39b5d3 || step_phase stats 1.4863 ms
+[2026-11-28T19:50:50.127568Z] 6c39b5d3 || step_phase update 0.0291 ms
+[2026-11-28T19:50:50.127575Z] 6c39b5d3 || step_phase advance 0.0076 ms
+[2026-11-28T19:50:50.127582Z] 6c39b5d3 || step_phase total 3.2168 ms over 20 steps
+[2026-11-28T19:50:50.127588Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:50:50.127594Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:50:50.127601Z] 6c39b5d3 || splits=531
+[2026-11-28T19:50:50.201829Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:51:12.835050Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:51:12.835116Z] 6c39b5d3 || upload_s=3.109
+[2026-11-28T19:51:12.835125Z] 6c39b5d3 || setup_s=2.939
+[2026-11-28T19:51:12.835133Z] 6c39b5d3 || train_s=0.200
+[2026-11-28T19:51:12.835144Z] 6c39b5d3 || host_s order=0.0070 upload=0.0027 capture=0.0002 revive=0.1654 (wait 0.1642, download 0.0004, apply 0.0005) tail=0.0076 graph_device=0.1310
+[2026-11-28T19:51:12.835152Z] 6c39b5d3 || step_phase gather 0.0078 ms
+[2026-11-28T19:51:12.835160Z] 6c39b5d3 || step_phase prep 0.0102 ms
+[2026-11-28T19:51:12.835167Z] 6c39b5d3 || step_phase assign 1.3835 ms
+[2026-11-28T19:51:12.835175Z] 6c39b5d3 || step_phase objective 0.0714 ms
+[2026-11-28T19:51:12.835182Z] 6c39b5d3 || step_phase stats 1.2406 ms
+[2026-11-28T19:51:12.835191Z] 6c39b5d3 || step_phase update 0.0259 ms
+[2026-11-28T19:51:12.835198Z] 6c39b5d3 || step_phase advance 0.0068 ms
+[2026-11-28T19:51:12.835205Z] 6c39b5d3 || step_phase total 2.7463 ms over 20 steps
+[2026-11-28T19:51:12.835211Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:51:12.835218Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:51:12.835225Z] 6c39b5d3 || splits=531
+[2026-11-28T19:51:12.908859Z] 6c39b5d3 || ##### variant big2k64
+[2026-11-28T19:51:12.908985Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:13.885749Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:13.885832Z] 6c39b5d3 || upload_s=0.363
+[2026-11-28T19:51:13.885841Z] 6c39b5d3 || setup_s=0.099
+[2026-11-28T19:51:13.885847Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:51:13.885856Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0187 (wait 0.0180, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0124
+[2026-11-28T19:51:13.885862Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:51:13.885869Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:51:13.885875Z] 6c39b5d3 || splits=13
+[2026-11-28T19:51:13.951930Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:14.909818Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:14.909962Z] 6c39b5d3 || upload_s=0.351
+[2026-11-28T19:51:14.909971Z] 6c39b5d3 || setup_s=0.103
+[2026-11-28T19:51:14.910022Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:51:14.910031Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0003 revive=0.0187 (wait 0.0181, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0124
+[2026-11-28T19:51:14.910038Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:51:14.910045Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:51:14.910051Z] 6c39b5d3 || splits=13
+[2026-11-28T19:51:14.971907Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:15.976398Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:15.976471Z] 6c39b5d3 || upload_s=0.381
+[2026-11-28T19:51:15.976480Z] 6c39b5d3 || setup_s=0.103
+[2026-11-28T19:51:15.976488Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:51:15.976496Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0002 revive=0.0090 (wait 0.0083, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0057
+[2026-11-28T19:51:15.976502Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:51:15.976507Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:51:15.976517Z] 6c39b5d3 || splits=61
+[2026-11-28T19:51:16.046083Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:17.128313Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:17.128394Z] 6c39b5d3 || upload_s=0.378
+[2026-11-28T19:51:17.128404Z] 6c39b5d3 || setup_s=0.106
+[2026-11-28T19:51:17.128413Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:51:17.128423Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0002 revive=0.0090 (wait 0.0082, download 0.0003, apply 0.0004) tail=0.0003 graph_device=0.0057
+[2026-11-28T19:51:17.128430Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:51:17.128438Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:51:17.128446Z] 6c39b5d3 || splits=61
+[2026-11-28T19:51:17.202138Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:18.232414Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:18.232498Z] 6c39b5d3 || upload_s=0.374
+[2026-11-28T19:51:18.232508Z] 6c39b5d3 || setup_s=0.100
+[2026-11-28T19:51:18.232516Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:51:18.232526Z] 6c39b5d3 || host_s order=0.0005 upload=0.0001 capture=0.0002 revive=0.0079 (wait 0.0072, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0046
+[2026-11-28T19:51:18.232534Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:51:18.232542Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:51:18.232549Z] 6c39b5d3 || splits=184
+[2026-11-28T19:51:18.309388Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:19.340041Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:19.340124Z] 6c39b5d3 || upload_s=0.391
+[2026-11-28T19:51:19.340135Z] 6c39b5d3 || setup_s=0.112
+[2026-11-28T19:51:19.340144Z] 6c39b5d3 || train_s=0.009
+[2026-11-28T19:51:19.340154Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0076 (wait 0.0066, download 0.0003, apply 0.0006) tail=0.0002 graph_device=0.0046
+[2026-11-28T19:51:19.340161Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:51:19.340169Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:51:19.340176Z] 6c39b5d3 || splits=184
+[2026-11-28T19:51:19.418764Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:20.418140Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:20.418220Z] 6c39b5d3 || upload_s=0.387
+[2026-11-28T19:51:20.418229Z] 6c39b5d3 || setup_s=0.110
+[2026-11-28T19:51:20.418236Z] 6c39b5d3 || train_s=0.024
+[2026-11-28T19:51:20.418244Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0213 (wait 0.0197, download 0.0003, apply 0.0012) tail=0.0016 graph_device=0.0132
+[2026-11-28T19:51:20.418251Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:51:20.418258Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:51:20.418265Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:51:20.491860Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:51:21.638943Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:51:21.639007Z] 6c39b5d3 || upload_s=0.392
+[2026-11-28T19:51:21.639015Z] 6c39b5d3 || setup_s=0.107
+[2026-11-28T19:51:21.639022Z] 6c39b5d3 || train_s=0.025
+[2026-11-28T19:51:21.639030Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0212 (wait 0.0196, download 0.0003, apply 0.0013) tail=0.0024 graph_device=0.0132
+[2026-11-28T19:51:21.639036Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:51:21.639042Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:51:21.639048Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:51:21.715207Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:51:22.652191Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:51:22.652277Z] 6c39b5d3 || upload_s=0.379
+[2026-11-28T19:51:22.652287Z] 6c39b5d3 || setup_s=0.054
+[2026-11-28T19:51:22.652296Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:51:22.652306Z] 6c39b5d3 || host_s order=0.0012 upload=0.0005 capture=0.0002 revive=0.0100 (wait 0.0093, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0068
+[2026-11-28T19:51:22.652314Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:51:22.652322Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:51:22.652329Z] 6c39b5d3 || splits=121
+[2026-11-28T19:51:22.740012Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:51:23.596444Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:51:23.596518Z] 6c39b5d3 || upload_s=0.393
+[2026-11-28T19:51:23.596526Z] 6c39b5d3 || setup_s=0.040
+[2026-11-28T19:51:23.596533Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:51:23.596542Z] 6c39b5d3 || host_s order=0.0013 upload=0.0004 capture=0.0002 revive=0.0100 (wait 0.0093, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0068
+[2026-11-28T19:51:23.596548Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:51:23.596555Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:51:23.596561Z] 6c39b5d3 || splits=121
+[2026-11-28T19:51:23.678858Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:51:24.623105Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:51:24.623178Z] 6c39b5d3 || upload_s=0.371
+[2026-11-28T19:51:24.623188Z] 6c39b5d3 || setup_s=0.060
+[2026-11-28T19:51:24.623196Z] 6c39b5d3 || train_s=0.016
+[2026-11-28T19:51:24.623206Z] 6c39b5d3 || host_s order=0.0015 upload=0.0005 capture=0.0002 revive=0.0100 (wait 0.0093, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:51:24.623211Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:51:24.623217Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:51:24.623222Z] 6c39b5d3 || splits=121
+[2026-11-28T19:51:24.705136Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:51:46.808781Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:51:46.808876Z] 6c39b5d3 || upload_s=3.042
+[2026-11-28T19:51:46.808887Z] 6c39b5d3 || setup_s=2.787
+[2026-11-28T19:51:46.808896Z] 6c39b5d3 || train_s=0.142
+[2026-11-28T19:51:46.808907Z] 6c39b5d3 || host_s order=0.0061 upload=0.0021 capture=0.0002 revive=0.1133 (wait 0.1121, download 0.0004, apply 0.0005) tail=0.0078 graph_device=0.0897
+[2026-11-28T19:51:46.808916Z] 6c39b5d3 || step_phase gather 0.0098 ms
+[2026-11-28T19:51:46.808925Z] 6c39b5d3 || step_phase prep 0.0124 ms
+[2026-11-28T19:51:46.808933Z] 6c39b5d3 || step_phase assign 0.8087 ms
+[2026-11-28T19:51:46.808941Z] 6c39b5d3 || step_phase objective 0.0819 ms
+[2026-11-28T19:51:46.808950Z] 6c39b5d3 || step_phase stats 1.4786 ms
+[2026-11-28T19:51:46.808956Z] 6c39b5d3 || step_phase update 0.0291 ms
+[2026-11-28T19:51:46.808964Z] 6c39b5d3 || step_phase advance 0.0076 ms
+[2026-11-28T19:51:46.808972Z] 6c39b5d3 || step_phase total 2.4280 ms over 20 steps
+[2026-11-28T19:51:46.808978Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:51:46.808985Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:51:46.808991Z] 6c39b5d3 || splits=531
+[2026-11-28T19:51:46.880507Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:52:09.155690Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:52:09.155783Z] 6c39b5d3 || upload_s=3.045
+[2026-11-28T19:52:09.155792Z] 6c39b5d3 || setup_s=3.103
+[2026-11-28T19:52:09.155799Z] 6c39b5d3 || train_s=0.143
+[2026-11-28T19:52:09.155807Z] 6c39b5d3 || host_s order=0.0070 upload=0.0028 capture=0.0002 revive=0.1133 (wait 0.1121, download 0.0004, apply 0.0005) tail=0.0079 graph_device=0.0896
+[2026-11-28T19:52:09.155814Z] 6c39b5d3 || step_phase gather 0.0083 ms
+[2026-11-28T19:52:09.155820Z] 6c39b5d3 || step_phase prep 0.0102 ms
+[2026-11-28T19:52:09.155827Z] 6c39b5d3 || step_phase assign 0.6958 ms
+[2026-11-28T19:52:09.155832Z] 6c39b5d3 || step_phase objective 0.0713 ms
+[2026-11-28T19:52:09.155838Z] 6c39b5d3 || step_phase stats 1.2492 ms
+[2026-11-28T19:52:09.155843Z] 6c39b5d3 || step_phase update 0.0255 ms
+[2026-11-28T19:52:09.155849Z] 6c39b5d3 || step_phase advance 0.0069 ms
+[2026-11-28T19:52:09.155855Z] 6c39b5d3 || step_phase total 2.0671 ms over 20 steps
+[2026-11-28T19:52:09.155860Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:52:09.155865Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:52:09.155871Z] 6c39b5d3 || splits=531
+[2026-11-28T19:52:09.230642Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:52:31.381269Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:52:31.381340Z] 6c39b5d3 || upload_s=3.132
+[2026-11-28T19:52:31.381349Z] 6c39b5d3 || setup_s=2.949
+[2026-11-28T19:52:31.381357Z] 6c39b5d3 || train_s=0.142
+[2026-11-28T19:52:31.381367Z] 6c39b5d3 || host_s order=0.0064 upload=0.0024 capture=0.0002 revive=0.1131 (wait 0.1119, download 0.0004, apply 0.0005) tail=0.0076 graph_device=0.0895
+[2026-11-28T19:52:31.381374Z] 6c39b5d3 || step_phase gather 0.0082 ms
+[2026-11-28T19:52:31.381381Z] 6c39b5d3 || step_phase prep 0.0104 ms
+[2026-11-28T19:52:31.381388Z] 6c39b5d3 || step_phase assign 0.6942 ms
+[2026-11-28T19:52:31.381397Z] 6c39b5d3 || step_phase objective 0.0705 ms
+[2026-11-28T19:52:31.381404Z] 6c39b5d3 || step_phase stats 1.2413 ms
+[2026-11-28T19:52:31.381411Z] 6c39b5d3 || step_phase update 0.0257 ms
+[2026-11-28T19:52:31.381418Z] 6c39b5d3 || step_phase advance 0.0067 ms
+[2026-11-28T19:52:31.381425Z] 6c39b5d3 || step_phase total 2.0570 ms over 20 steps
+[2026-11-28T19:52:31.381432Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:52:31.381438Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:52:31.381444Z] 6c39b5d3 || splits=531
+[2026-11-28T19:52:31.455925Z] 6c39b5d3 || ##### variant big3k64
+[2026-11-28T19:52:31.455986Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:32.366087Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:32.366168Z] 6c39b5d3 || upload_s=0.354
+[2026-11-28T19:52:32.366176Z] 6c39b5d3 || setup_s=0.101
+[2026-11-28T19:52:32.366182Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:52:32.366191Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0185 (wait 0.0178, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0122
+[2026-11-28T19:52:32.366196Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:52:32.366202Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:52:32.366208Z] 6c39b5d3 || splits=13
+[2026-11-28T19:52:32.434868Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:33.338138Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:33.338214Z] 6c39b5d3 || upload_s=0.345
+[2026-11-28T19:52:33.338222Z] 6c39b5d3 || setup_s=0.103
+[2026-11-28T19:52:33.338228Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:52:33.338236Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0185 (wait 0.0178, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0122
+[2026-11-28T19:52:33.338243Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:52:33.338248Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:52:33.338255Z] 6c39b5d3 || splits=13
+[2026-11-28T19:52:33.405061Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:34.358458Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:34.358526Z] 6c39b5d3 || upload_s=0.381
+[2026-11-28T19:52:34.358558Z] 6c39b5d3 || setup_s=0.103
+[2026-11-28T19:52:34.358566Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:52:34.358577Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0088 (wait 0.0081, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0056
+[2026-11-28T19:52:34.358584Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:52:34.358589Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:52:34.358595Z] 6c39b5d3 || splits=61
+[2026-11-28T19:52:34.430288Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:35.376486Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:35.376557Z] 6c39b5d3 || upload_s=0.380
+[2026-11-28T19:52:35.376565Z] 6c39b5d3 || setup_s=0.102
+[2026-11-28T19:52:35.376571Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:52:35.376579Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0088 (wait 0.0081, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0056
+[2026-11-28T19:52:35.376585Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:52:35.376590Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:52:35.376596Z] 6c39b5d3 || splits=61
+[2026-11-28T19:52:35.453346Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:36.398238Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:36.398307Z] 6c39b5d3 || upload_s=0.377
+[2026-11-28T19:52:36.398316Z] 6c39b5d3 || setup_s=0.100
+[2026-11-28T19:52:36.398322Z] 6c39b5d3 || train_s=0.009
+[2026-11-28T19:52:36.398331Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0076 (wait 0.0068, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0046
+[2026-11-28T19:52:36.398337Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:52:36.398343Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:52:36.398348Z] 6c39b5d3 || splits=184
+[2026-11-28T19:52:36.472652Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:37.438604Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:37.438680Z] 6c39b5d3 || upload_s=0.387
+[2026-11-28T19:52:37.438687Z] 6c39b5d3 || setup_s=0.102
+[2026-11-28T19:52:37.438694Z] 6c39b5d3 || train_s=0.009
+[2026-11-28T19:52:37.438703Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0076 (wait 0.0068, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0046
+[2026-11-28T19:52:37.438722Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:52:37.438728Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:52:37.438734Z] 6c39b5d3 || splits=184
+[2026-11-28T19:52:37.509291Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:38.493381Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:38.493449Z] 6c39b5d3 || upload_s=0.371
+[2026-11-28T19:52:38.493459Z] 6c39b5d3 || setup_s=0.110
+[2026-11-28T19:52:38.493465Z] 6c39b5d3 || train_s=0.026
+[2026-11-28T19:52:38.493475Z] 6c39b5d3 || host_s order=0.0002 upload=0.0002 capture=0.0003 revive=0.0221 (wait 0.0205, download 0.0004, apply 0.0012) tail=0.0023 graph_device=0.0137
+[2026-11-28T19:52:38.493480Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:52:38.493487Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:52:38.493493Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:52:38.566379Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:52:39.580925Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:52:39.581004Z] 6c39b5d3 || upload_s=0.394
+[2026-11-28T19:52:39.581013Z] 6c39b5d3 || setup_s=0.109
+[2026-11-28T19:52:39.581021Z] 6c39b5d3 || train_s=0.026
+[2026-11-28T19:52:39.581031Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0221 (wait 0.0205, download 0.0003, apply 0.0012) tail=0.0022 graph_device=0.0137
+[2026-11-28T19:52:39.581039Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:52:39.581046Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:52:39.581053Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:52:39.654959Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:52:40.687808Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:52:40.687895Z] 6c39b5d3 || upload_s=0.404
+[2026-11-28T19:52:40.687905Z] 6c39b5d3 || setup_s=0.053
+[2026-11-28T19:52:40.687914Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:52:40.687925Z] 6c39b5d3 || host_s order=0.0013 upload=0.0005 capture=0.0002 revive=0.0102 (wait 0.0096, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0070
+[2026-11-28T19:52:40.687933Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:52:40.687941Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:52:40.687948Z] 6c39b5d3 || splits=121
+[2026-11-28T19:52:40.774158Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:52:41.655851Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:52:41.655925Z] 6c39b5d3 || upload_s=0.366
+[2026-11-28T19:52:41.655933Z] 6c39b5d3 || setup_s=0.055
+[2026-11-28T19:52:41.655940Z] 6c39b5d3 || train_s=0.016
+[2026-11-28T19:52:41.655949Z] 6c39b5d3 || host_s order=0.0017 upload=0.0005 capture=0.0002 revive=0.0103 (wait 0.0096, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0070
+[2026-11-28T19:52:41.655955Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:52:41.655961Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:52:41.655966Z] 6c39b5d3 || splits=121
+[2026-11-28T19:52:41.734923Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:52:42.574524Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:52:42.574594Z] 6c39b5d3 || upload_s=0.382
+[2026-11-28T19:52:42.574603Z] 6c39b5d3 || setup_s=0.050
+[2026-11-28T19:52:42.574610Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:52:42.574618Z] 6c39b5d3 || host_s order=0.0012 upload=0.0005 capture=0.0002 revive=0.0103 (wait 0.0096, download 0.0003, apply 0.0002) tail=0.0011 graph_device=0.0070
+[2026-11-28T19:52:42.574623Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:52:42.574629Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:52:42.574635Z] 6c39b5d3 || splits=121
+[2026-11-28T19:52:42.660852Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:53:05.043287Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:53:05.043361Z] 6c39b5d3 || upload_s=3.041
+[2026-11-28T19:53:05.043372Z] 6c39b5d3 || setup_s=3.166
+[2026-11-28T19:53:05.043380Z] 6c39b5d3 || train_s=0.175
+[2026-11-28T19:53:05.043390Z] 6c39b5d3 || host_s order=0.0064 upload=0.0021 capture=0.0002 revive=0.1436 (wait 0.1424, download 0.0004, apply 0.0005) tail=0.0076 graph_device=0.1136
+[2026-11-28T19:53:05.043397Z] 6c39b5d3 || step_phase gather 0.0098 ms
+[2026-11-28T19:53:05.043405Z] 6c39b5d3 || step_phase prep 0.0126 ms
+[2026-11-28T19:53:05.043412Z] 6c39b5d3 || step_phase assign 0.9819 ms
+[2026-11-28T19:53:05.043419Z] 6c39b5d3 || step_phase objective 0.0816 ms
+[2026-11-28T19:53:05.043425Z] 6c39b5d3 || step_phase stats 1.4872 ms
+[2026-11-28T19:53:05.043432Z] 6c39b5d3 || step_phase update 0.0290 ms
+[2026-11-28T19:53:05.043439Z] 6c39b5d3 || step_phase advance 0.0079 ms
+[2026-11-28T19:53:05.043446Z] 6c39b5d3 || step_phase total 2.6100 ms over 20 steps
+[2026-11-28T19:53:05.043452Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:53:05.043458Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:53:05.043464Z] 6c39b5d3 || splits=531
+[2026-11-28T19:53:05.111050Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:53:27.500765Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:53:27.500804Z] 6c39b5d3 || upload_s=3.165
+[2026-11-28T19:53:27.500813Z] 6c39b5d3 || setup_s=2.952
+[2026-11-28T19:53:27.500819Z] 6c39b5d3 || train_s=0.148
+[2026-11-28T19:53:27.500827Z] 6c39b5d3 || host_s order=0.0067 upload=0.0028 capture=0.0002 revive=0.1183 (wait 0.1171, download 0.0004, apply 0.0005) tail=0.0075 graph_device=0.0937
+[2026-11-28T19:53:27.500832Z] 6c39b5d3 || step_phase gather 0.0075 ms
+[2026-11-28T19:53:27.500838Z] 6c39b5d3 || step_phase prep 0.0114 ms
+[2026-11-28T19:53:27.500843Z] 6c39b5d3 || step_phase assign 0.7960 ms
+[2026-11-28T19:53:27.500848Z] 6c39b5d3 || step_phase objective 0.0705 ms
+[2026-11-28T19:53:27.500854Z] 6c39b5d3 || step_phase stats 1.2375 ms
+[2026-11-28T19:53:27.500859Z] 6c39b5d3 || step_phase update 0.0258 ms
+[2026-11-28T19:53:27.500864Z] 6c39b5d3 || step_phase advance 0.0070 ms
+[2026-11-28T19:53:27.500870Z] 6c39b5d3 || step_phase total 2.1555 ms over 20 steps
+[2026-11-28T19:53:27.500874Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:53:27.500879Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:53:27.500885Z] 6c39b5d3 || splits=531
+[2026-11-28T19:53:27.575147Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:53:49.915102Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:53:49.915171Z] 6c39b5d3 || upload_s=3.059
+[2026-11-28T19:53:49.915179Z] 6c39b5d3 || setup_s=2.938
+[2026-11-28T19:53:49.915187Z] 6c39b5d3 || train_s=0.149
+[2026-11-28T19:53:49.915195Z] 6c39b5d3 || host_s order=0.0067 upload=0.0028 capture=0.0002 revive=0.1187 (wait 0.1175, download 0.0004, apply 0.0005) tail=0.0075 graph_device=0.0939
+[2026-11-28T19:53:49.915202Z] 6c39b5d3 || step_phase gather 0.0082 ms
+[2026-11-28T19:53:49.915209Z] 6c39b5d3 || step_phase prep 0.0104 ms
+[2026-11-28T19:53:49.915215Z] 6c39b5d3 || step_phase assign 0.7989 ms
+[2026-11-28T19:53:49.915220Z] 6c39b5d3 || step_phase objective 0.0706 ms
+[2026-11-28T19:53:49.915225Z] 6c39b5d3 || step_phase stats 1.2471 ms
+[2026-11-28T19:53:49.915230Z] 6c39b5d3 || step_phase update 0.0258 ms
+[2026-11-28T19:53:49.915236Z] 6c39b5d3 || step_phase advance 0.0069 ms
+[2026-11-28T19:53:49.915242Z] 6c39b5d3 || step_phase total 2.1679 ms over 20 steps
+[2026-11-28T19:53:49.915247Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:53:49.915252Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:53:49.915258Z] 6c39b5d3 || splits=531
+[2026-11-28T19:53:49.990396Z] 6c39b5d3 || ##### variant big64n
+[2026-11-28T19:53:49.990506Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:51.024973Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:51.025062Z] 6c39b5d3 || upload_s=0.386
+[2026-11-28T19:53:51.025072Z] 6c39b5d3 || setup_s=0.115
+[2026-11-28T19:53:51.025080Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:53:51.025091Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0185 (wait 0.0179, download 0.0003, apply 0.0003) tail=0.0003 graph_device=0.0123
+[2026-11-28T19:53:51.025099Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:53:51.025107Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:53:51.025114Z] 6c39b5d3 || splits=13
+[2026-11-28T19:53:51.092351Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:52.170363Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:52.170434Z] 6c39b5d3 || upload_s=0.364
+[2026-11-28T19:53:52.170442Z] 6c39b5d3 || setup_s=0.104
+[2026-11-28T19:53:52.170447Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:53:52.170455Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0003 revive=0.0184 (wait 0.0178, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0122
+[2026-11-28T19:53:52.170461Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:53:52.170467Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:53:52.170472Z] 6c39b5d3 || splits=13
+[2026-11-28T19:53:52.240482Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:53.267067Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:53.267134Z] 6c39b5d3 || upload_s=0.417
+[2026-11-28T19:53:53.267143Z] 6c39b5d3 || setup_s=0.111
+[2026-11-28T19:53:53.267150Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:53:53.267158Z] 6c39b5d3 || host_s order=0.0002 upload=0.0001 capture=0.0002 revive=0.0088 (wait 0.0080, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0056
+[2026-11-28T19:53:53.267164Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:53:53.267170Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:53:53.267176Z] 6c39b5d3 || splits=61
+[2026-11-28T19:53:53.337350Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:54.344177Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:54.344259Z] 6c39b5d3 || upload_s=0.399
+[2026-11-28T19:53:54.344268Z] 6c39b5d3 || setup_s=0.108
+[2026-11-28T19:53:54.344276Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:53:54.344285Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0002 revive=0.0089 (wait 0.0082, download 0.0003, apply 0.0004) tail=0.0003 graph_device=0.0057
+[2026-11-28T19:53:54.344291Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:53:54.344298Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:53:54.344304Z] 6c39b5d3 || splits=61
+[2026-11-28T19:53:54.416187Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:55.442596Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:55.442685Z] 6c39b5d3 || upload_s=0.396
+[2026-11-28T19:53:55.442695Z] 6c39b5d3 || setup_s=0.107
+[2026-11-28T19:53:55.442703Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:53:55.442729Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0002 revive=0.0081 (wait 0.0073, download 0.0003, apply 0.0004) tail=0.0003 graph_device=0.0050
+[2026-11-28T19:53:55.442737Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:53:55.442746Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:53:55.442754Z] 6c39b5d3 || splits=184
+[2026-11-28T19:53:55.510636Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:56.512809Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:56.512884Z] 6c39b5d3 || upload_s=0.392
+[2026-11-28T19:53:56.512895Z] 6c39b5d3 || setup_s=0.105
+[2026-11-28T19:53:56.512902Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:53:56.512913Z] 6c39b5d3 || host_s order=0.0003 upload=0.0003 capture=0.0002 revive=0.0080 (wait 0.0072, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0050
+[2026-11-28T19:53:56.512921Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:53:56.512928Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:53:56.512936Z] 6c39b5d3 || splits=184
+[2026-11-28T19:53:56.589555Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:57.674203Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:57.674272Z] 6c39b5d3 || upload_s=0.405
+[2026-11-28T19:53:57.674280Z] 6c39b5d3 || setup_s=0.112
+[2026-11-28T19:53:57.674286Z] 6c39b5d3 || train_s=0.030
+[2026-11-28T19:53:57.674294Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0253 (wait 0.0237, download 0.0004, apply 0.0013) tail=0.0028 graph_device=0.0159
+[2026-11-28T19:53:57.674300Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:53:57.674305Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:53:57.674310Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:53:57.747179Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:53:58.800353Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:53:58.800432Z] 6c39b5d3 || upload_s=0.393
+[2026-11-28T19:53:58.800440Z] 6c39b5d3 || setup_s=0.117
+[2026-11-28T19:53:58.800447Z] 6c39b5d3 || train_s=0.029
+[2026-11-28T19:53:58.800456Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0003 revive=0.0253 (wait 0.0237, download 0.0004, apply 0.0013) tail=0.0026 graph_device=0.0159
+[2026-11-28T19:53:58.800463Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:53:58.800469Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:53:58.800474Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:53:58.875732Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:53:59.738729Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:53:59.738809Z] 6c39b5d3 || upload_s=0.384
+[2026-11-28T19:53:59.738817Z] 6c39b5d3 || setup_s=0.056
+[2026-11-28T19:53:59.738824Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:53:59.738832Z] 6c39b5d3 || host_s order=0.0013 upload=0.0005 capture=0.0002 revive=0.0100 (wait 0.0094, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0068
+[2026-11-28T19:53:59.738839Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:53:59.738844Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:53:59.738849Z] 6c39b5d3 || splits=121
+[2026-11-28T19:53:59.825198Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:54:00.764168Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:54:00.764258Z] 6c39b5d3 || upload_s=0.390
+[2026-11-28T19:54:00.764269Z] 6c39b5d3 || setup_s=0.052
+[2026-11-28T19:54:00.764277Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:54:00.764288Z] 6c39b5d3 || host_s order=0.0012 upload=0.0007 capture=0.0002 revive=0.0101 (wait 0.0094, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0068
+[2026-11-28T19:54:00.764296Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:54:00.764303Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:54:00.764310Z] 6c39b5d3 || splits=121
+[2026-11-28T19:54:00.848110Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:54:01.790289Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:54:01.790376Z] 6c39b5d3 || upload_s=0.381
+[2026-11-28T19:54:01.790384Z] 6c39b5d3 || setup_s=0.052
+[2026-11-28T19:54:01.790392Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:54:01.790402Z] 6c39b5d3 || host_s order=0.0012 upload=0.0005 capture=0.0002 revive=0.0101 (wait 0.0094, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:54:01.790409Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:54:01.790416Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:54:01.790424Z] 6c39b5d3 || splits=121
+[2026-11-28T19:54:01.875415Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:54:29.477150Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:54:29.477219Z] 6c39b5d3 || upload_s=4.122
+[2026-11-28T19:54:29.477227Z] 6c39b5d3 || setup_s=3.717
+[2026-11-28T19:54:29.477234Z] 6c39b5d3 || train_s=0.200
+[2026-11-28T19:54:29.477241Z] 6c39b5d3 || host_s order=0.0067 upload=0.0023 capture=0.0002 revive=0.1657 (wait 0.1645, download 0.0004, apply 0.0005) tail=0.0083 graph_device=0.1317
+[2026-11-28T19:54:29.477247Z] 6c39b5d3 || step_phase gather 0.0078 ms
+[2026-11-28T19:54:29.477253Z] 6c39b5d3 || step_phase prep 0.0102 ms
+[2026-11-28T19:54:29.477259Z] 6c39b5d3 || step_phase assign 1.2547 ms
+[2026-11-28T19:54:29.477264Z] 6c39b5d3 || step_phase objective 0.0717 ms
+[2026-11-28T19:54:29.477269Z] 6c39b5d3 || step_phase stats 1.2480 ms
+[2026-11-28T19:54:29.477274Z] 6c39b5d3 || step_phase update 0.0255 ms
+[2026-11-28T19:54:29.477280Z] 6c39b5d3 || step_phase advance 0.0066 ms
+[2026-11-28T19:54:29.477285Z] 6c39b5d3 || step_phase total 2.6246 ms over 20 steps
+[2026-11-28T19:54:29.477289Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:54:29.477294Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:54:29.477299Z] 6c39b5d3 || splits=531
+[2026-11-28T19:54:29.546719Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:54:53.698184Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:54:53.698255Z] 6c39b5d3 || upload_s=5.053
+[2026-11-28T19:54:53.698264Z] 6c39b5d3 || setup_s=2.937
+[2026-11-28T19:54:53.698270Z] 6c39b5d3 || train_s=0.189
+[2026-11-28T19:54:53.698278Z] 6c39b5d3 || host_s order=0.0064 upload=0.0030 capture=0.0002 revive=0.1556 (wait 0.1545, download 0.0003, apply 0.0005) tail=0.0074 graph_device=0.1233
+[2026-11-28T19:54:53.698285Z] 6c39b5d3 || step_phase gather 0.0089 ms
+[2026-11-28T19:54:53.698290Z] 6c39b5d3 || step_phase prep 0.0123 ms
+[2026-11-28T19:54:53.698296Z] 6c39b5d3 || step_phase assign 1.2790 ms
+[2026-11-28T19:54:53.698301Z] 6c39b5d3 || step_phase objective 0.0829 ms
+[2026-11-28T19:54:53.698306Z] 6c39b5d3 || step_phase stats 1.4871 ms
+[2026-11-28T19:54:53.698311Z] 6c39b5d3 || step_phase update 0.0292 ms
+[2026-11-28T19:54:53.698316Z] 6c39b5d3 || step_phase advance 0.0078 ms
+[2026-11-28T19:54:53.698322Z] 6c39b5d3 || step_phase total 2.9072 ms over 20 steps
+[2026-11-28T19:54:53.698326Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:54:53.698331Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:54:53.698335Z] 6c39b5d3 || splits=531
+[2026-11-28T19:54:53.767352Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:55:17.108394Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:55:17.108475Z] 6c39b5d3 || upload_s=3.271
+[2026-11-28T19:55:17.108487Z] 6c39b5d3 || setup_s=3.348
+[2026-11-28T19:55:17.108495Z] 6c39b5d3 || train_s=0.191
+[2026-11-28T19:55:17.108506Z] 6c39b5d3 || host_s order=0.0065 upload=0.0027 capture=0.0002 revive=0.1558 (wait 0.1546, download 0.0004, apply 0.0005) tail=0.0092 graph_device=0.1234
+[2026-11-28T19:55:17.108515Z] 6c39b5d3 || step_phase gather 0.0088 ms
+[2026-11-28T19:55:17.108522Z] 6c39b5d3 || step_phase prep 0.0125 ms
+[2026-11-28T19:55:17.108529Z] 6c39b5d3 || step_phase assign 1.2830 ms
+[2026-11-28T19:55:17.108536Z] 6c39b5d3 || step_phase objective 0.0829 ms
+[2026-11-28T19:55:17.108543Z] 6c39b5d3 || step_phase stats 1.4910 ms
+[2026-11-28T19:55:17.108550Z] 6c39b5d3 || step_phase update 0.0292 ms
+[2026-11-28T19:55:17.108558Z] 6c39b5d3 || step_phase advance 0.0076 ms
+[2026-11-28T19:55:17.108566Z] 6c39b5d3 || step_phase total 2.9151 ms over 20 steps
+[2026-11-28T19:55:17.108572Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:55:17.108579Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:55:17.108586Z] 6c39b5d3 || splits=531
+[2026-11-28T19:55:17.178471Z] 6c39b5d3 || ##### variant big64n3
+[2026-11-28T19:55:17.178600Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:18.179918Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:18.179981Z] 6c39b5d3 || upload_s=0.355
+[2026-11-28T19:55:18.179988Z] 6c39b5d3 || setup_s=0.103
+[2026-11-28T19:55:18.179994Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:55:18.180001Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0003 revive=0.0183 (wait 0.0177, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0121
+[2026-11-28T19:55:18.180007Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:55:18.180013Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:55:18.180018Z] 6c39b5d3 || splits=13
+[2026-11-28T19:55:18.243797Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:19.340879Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:19.340965Z] 6c39b5d3 || upload_s=0.353
+[2026-11-28T19:55:19.340975Z] 6c39b5d3 || setup_s=0.113
+[2026-11-28T19:55:19.340983Z] 6c39b5d3 || train_s=0.020
+[2026-11-28T19:55:19.340994Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0003 revive=0.0187 (wait 0.0181, download 0.0003, apply 0.0003) tail=0.0002 graph_device=0.0121
+[2026-11-28T19:55:19.341002Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:55:19.341009Z] 6c39b5d3 || objective=31159.56
+[2026-11-28T19:55:19.341016Z] 6c39b5d3 || splits=13
+[2026-11-28T19:55:19.421817Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:20.418341Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:20.418405Z] 6c39b5d3 || upload_s=0.387
+[2026-11-28T19:55:20.418413Z] 6c39b5d3 || setup_s=0.104
+[2026-11-28T19:55:20.418419Z] 6c39b5d3 || train_s=0.011
+[2026-11-28T19:55:20.418426Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0002 revive=0.0087 (wait 0.0079, download 0.0003, apply 0.0004) tail=0.0003 graph_device=0.0054
+[2026-11-28T19:55:20.418432Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:55:20.418438Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:55:20.418444Z] 6c39b5d3 || splits=61
+[2026-11-28T19:55:20.488217Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:21.483798Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:21.483881Z] 6c39b5d3 || upload_s=0.404
+[2026-11-28T19:55:21.483891Z] 6c39b5d3 || setup_s=0.104
+[2026-11-28T19:55:21.483900Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:55:21.483910Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0086 (wait 0.0079, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0054
+[2026-11-28T19:55:21.483918Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:55:21.483925Z] 6c39b5d3 || objective=27691.40
+[2026-11-28T19:55:21.483932Z] 6c39b5d3 || splits=61
+[2026-11-28T19:55:21.551362Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:22.812799Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:22.812873Z] 6c39b5d3 || upload_s=0.394
+[2026-11-28T19:55:22.812883Z] 6c39b5d3 || setup_s=0.104
+[2026-11-28T19:55:22.812888Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:55:22.812897Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0079 (wait 0.0071, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0048
+[2026-11-28T19:55:22.812903Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:55:22.812909Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:55:22.812914Z] 6c39b5d3 || splits=184
+[2026-11-28T19:55:22.880620Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:23.979251Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:23.979330Z] 6c39b5d3 || upload_s=0.392
+[2026-11-28T19:55:23.979338Z] 6c39b5d3 || setup_s=0.105
+[2026-11-28T19:55:23.979345Z] 6c39b5d3 || train_s=0.010
+[2026-11-28T19:55:23.979353Z] 6c39b5d3 || host_s order=0.0003 upload=0.0001 capture=0.0002 revive=0.0079 (wait 0.0071, download 0.0003, apply 0.0004) tail=0.0002 graph_device=0.0048
+[2026-11-28T19:55:23.979359Z] 6c39b5d3 || batch=2048 alpha0=0.7651
+[2026-11-28T19:55:23.979366Z] 6c39b5d3 || objective=26244.47
+[2026-11-28T19:55:23.979371Z] 6c39b5d3 || splits=184
+[2026-11-28T19:55:24.047913Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:25.179850Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:25.179926Z] 6c39b5d3 || upload_s=0.381
+[2026-11-28T19:55:25.179935Z] 6c39b5d3 || setup_s=0.110
+[2026-11-28T19:55:25.179944Z] 6c39b5d3 || train_s=0.028
+[2026-11-28T19:55:25.179953Z] 6c39b5d3 || host_s order=0.0005 upload=0.0001 capture=0.0003 revive=0.0247 (wait 0.0230, download 0.0004, apply 0.0013) tail=0.0016 graph_device=0.0155
+[2026-11-28T19:55:25.179960Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:55:25.179968Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:55:25.179975Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:55:25.250309Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+[2026-11-28T19:55:26.270065Z] 6c39b5d3 || backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:55:26.270143Z] 6c39b5d3 || upload_s=0.394
+[2026-11-28T19:55:26.270152Z] 6c39b5d3 || setup_s=0.112
+[2026-11-28T19:55:26.270158Z] 6c39b5d3 || train_s=0.029
+[2026-11-28T19:55:26.270168Z] 6c39b5d3 || host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0247 (wait 0.0231, download 0.0003, apply 0.0013) tail=0.0023 graph_device=0.0155
+[2026-11-28T19:55:26.270175Z] 6c39b5d3 || batch=2048 alpha0=0.2642
+[2026-11-28T19:55:26.270180Z] 6c39b5d3 || objective=21097.57
+[2026-11-28T19:55:26.270186Z] 6c39b5d3 || splits=1341
+[2026-11-28T19:55:26.345400Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:55:27.203275Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:55:27.203312Z] 6c39b5d3 || upload_s=0.370
+[2026-11-28T19:55:27.203320Z] 6c39b5d3 || setup_s=0.055
+[2026-11-28T19:55:27.203327Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:55:27.203335Z] 6c39b5d3 || host_s order=0.0014 upload=0.0006 capture=0.0002 revive=0.0100 (wait 0.0093, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:55:27.203341Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:55:27.203347Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:55:27.203352Z] 6c39b5d3 || splits=121
+[2026-11-28T19:55:27.288512Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:55:28.118087Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:55:28.118156Z] 6c39b5d3 || upload_s=0.363
+[2026-11-28T19:55:28.118163Z] 6c39b5d3 || setup_s=0.053
+[2026-11-28T19:55:28.118170Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:55:28.118179Z] 6c39b5d3 || host_s order=0.0013 upload=0.0005 capture=0.0002 revive=0.0100 (wait 0.0094, download 0.0003, apply 0.0002) tail=0.0013 graph_device=0.0068
+[2026-11-28T19:55:28.118185Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:55:28.118190Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:55:28.118196Z] 6c39b5d3 || splits=121
+[2026-11-28T19:55:28.198982Z] 6c39b5d3 || == --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+[2026-11-28T19:55:29.082837Z] 6c39b5d3 || backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:55:29.082921Z] 6c39b5d3 || upload_s=0.373
+[2026-11-28T19:55:29.082929Z] 6c39b5d3 || setup_s=0.052
+[2026-11-28T19:55:29.082936Z] 6c39b5d3 || train_s=0.015
+[2026-11-28T19:55:29.082945Z] 6c39b5d3 || host_s order=0.0012 upload=0.0004 capture=0.0002 revive=0.0100 (wait 0.0094, download 0.0003, apply 0.0002) tail=0.0012 graph_device=0.0068
+[2026-11-28T19:55:29.082952Z] 6c39b5d3 || batch=16384 alpha0=1.0000
+[2026-11-28T19:55:29.082958Z] 6c39b5d3 || objective=12761730.00
+[2026-11-28T19:55:29.082964Z] 6c39b5d3 || splits=121
+[2026-11-28T19:55:29.162478Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:55:51.407237Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:55:51.407322Z] 6c39b5d3 || upload_s=3.256
+[2026-11-28T19:55:51.407334Z] 6c39b5d3 || setup_s=2.944
+[2026-11-28T19:55:51.407342Z] 6c39b5d3 || train_s=0.191
+[2026-11-28T19:55:51.407352Z] 6c39b5d3 || host_s order=0.0067 upload=0.0024 capture=0.0002 revive=0.1580 (wait 0.1568, download 0.0004, apply 0.0005) tail=0.0078 graph_device=0.1252
+[2026-11-28T19:55:51.407359Z] 6c39b5d3 || step_phase gather 0.0090 ms
+[2026-11-28T19:55:51.407367Z] 6c39b5d3 || step_phase prep 0.0123 ms
+[2026-11-28T19:55:51.407374Z] 6c39b5d3 || step_phase assign 1.3618 ms
+[2026-11-28T19:55:51.407381Z] 6c39b5d3 || step_phase objective 0.0819 ms
+[2026-11-28T19:55:51.407388Z] 6c39b5d3 || step_phase stats 1.4823 ms
+[2026-11-28T19:55:51.407394Z] 6c39b5d3 || step_phase update 0.0291 ms
+[2026-11-28T19:55:51.407401Z] 6c39b5d3 || step_phase advance 0.0078 ms
+[2026-11-28T19:55:51.407408Z] 6c39b5d3 || step_phase total 2.9843 ms over 20 steps
+[2026-11-28T19:55:51.407415Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:55:51.407421Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:55:51.407427Z] 6c39b5d3 || splits=531
+[2026-11-28T19:55:51.475384Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:56:13.195827Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:56:13.195898Z] 6c39b5d3 || upload_s=3.079
+[2026-11-28T19:56:13.195907Z] 6c39b5d3 || setup_s=2.827
+[2026-11-28T19:56:13.195913Z] 6c39b5d3 || train_s=0.188
+[2026-11-28T19:56:13.195922Z] 6c39b5d3 || host_s order=0.0067 upload=0.0028 capture=0.0002 revive=0.1577 (wait 0.1565, download 0.0003, apply 0.0005) tail=0.0044 graph_device=0.1250
+[2026-11-28T19:56:13.195928Z] 6c39b5d3 || step_phase gather 0.0097 ms
+[2026-11-28T19:56:13.195933Z] 6c39b5d3 || step_phase prep 0.0124 ms
+[2026-11-28T19:56:13.195939Z] 6c39b5d3 || step_phase assign 1.3609 ms
+[2026-11-28T19:56:13.195945Z] 6c39b5d3 || step_phase objective 0.0821 ms
+[2026-11-28T19:56:13.195950Z] 6c39b5d3 || step_phase stats 1.4859 ms
+[2026-11-28T19:56:13.195954Z] 6c39b5d3 || step_phase update 0.0289 ms
+[2026-11-28T19:56:13.195960Z] 6c39b5d3 || step_phase advance 0.0081 ms
+[2026-11-28T19:56:13.195966Z] 6c39b5d3 || step_phase total 2.9882 ms over 20 steps
+[2026-11-28T19:56:13.195970Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:56:13.195975Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:56:13.195980Z] 6c39b5d3 || splits=531
+[2026-11-28T19:56:13.265021Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+[2026-11-28T19:56:34.985818Z] 6c39b5d3 || backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:56:34.985897Z] 6c39b5d3 || upload_s=2.975
+[2026-11-28T19:56:34.985907Z] 6c39b5d3 || setup_s=2.976
+[2026-11-28T19:56:34.985914Z] 6c39b5d3 || train_s=0.209
+[2026-11-28T19:56:34.985925Z] 6c39b5d3 || host_s order=0.0068 upload=0.0021 capture=0.0002 revive=0.1750 (wait 0.1738, download 0.0004, apply 0.0005) tail=0.0074 graph_device=0.1387
+[2026-11-28T19:56:34.985933Z] 6c39b5d3 || step_phase gather 0.0074 ms
+[2026-11-28T19:56:34.985940Z] 6c39b5d3 || step_phase prep 0.0104 ms
+[2026-11-28T19:56:34.985947Z] 6c39b5d3 || step_phase assign 1.2899 ms
+[2026-11-28T19:56:34.985953Z] 6c39b5d3 || step_phase objective 0.0710 ms
+[2026-11-28T19:56:34.985960Z] 6c39b5d3 || step_phase stats 1.2411 ms
+[2026-11-28T19:56:34.985966Z] 6c39b5d3 || step_phase update 0.0256 ms
+[2026-11-28T19:56:34.985973Z] 6c39b5d3 || step_phase advance 0.0071 ms
+[2026-11-28T19:56:34.985981Z] 6c39b5d3 || step_phase total 2.6525 ms over 20 steps
+[2026-11-28T19:56:34.985987Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:56:34.985993Z] 6c39b5d3 || objective=1023226240.00
+[2026-11-28T19:56:34.985999Z] 6c39b5d3 || splits=531
+[2026-11-28T19:56:35.063307Z] 6c39b5d3 || == burn path for comparison
+[2026-11-28T19:56:35.063405Z] 6c39b5d3 || == --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo emeans
+[2026-11-28T19:56:36.533006Z] 6c39b5d3 || backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+[2026-11-28T19:56:36.533039Z] 6c39b5d3 || upload_s=0.331
+[2026-11-28T19:56:36.533046Z] 6c39b5d3 || train_s=0.864
+[2026-11-28T19:56:36.533052Z] 6c39b5d3 || batch=2048 alpha0=1.0000
+[2026-11-28T19:56:36.533058Z] 6c39b5d3 || objective=27716.05
+[2026-11-28T19:56:36.533063Z] 6c39b5d3 || splits=74
+[2026-11-28T19:56:36.595956Z] 6c39b5d3 || == --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans
+[2026-11-28T19:56:49.102796Z] 6c39b5d3 || backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+[2026-11-28T19:56:49.102870Z] 6c39b5d3 || upload_s=2.957
+[2026-11-28T19:56:49.102880Z] 6c39b5d3 || train_s=4.585
+[2026-11-28T19:56:49.102888Z] 6c39b5d3 || batch=65536 alpha0=1.0000
+[2026-11-28T19:56:49.102894Z] 6c39b5d3 || objective=1023220352.00
+[2026-11-28T19:56:49.102901Z] 6c39b5d3 || splits=536
+[2026-11-28T19:56:49.185701Z] 6c39b5d3 || == python baseline
+[2026-11-28T19:57:48.340177Z] 6c39b5d3 || python n=30393 d=1024 k=50 epochs=5.0 spherical=True gpu=NVIDIA A100-SXM4-80GB
+[2026-11-28T19:57:48.340259Z] 6c39b5d3 || run=0 train_s=19.039 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+[2026-11-28T19:57:48.340268Z] 6c39b5d3 || run=1 train_s=0.035 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+[2026-11-28T19:57:48.340274Z] 6c39b5d3 || run=2 train_s=0.034 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+[2026-11-28T19:57:58.605443Z] 6c39b5d3 || python n=200000 d=64 k=500 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+[2026-11-28T19:57:58.605521Z] 6c39b5d3 || run=0 train_s=5.480 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+[2026-11-28T19:57:58.605532Z] 6c39b5d3 || run=1 train_s=0.029 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+[2026-11-28T19:57:58.605540Z] 6c39b5d3 || run=2 train_s=0.028 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+[2026-11-28T19:59:31.710419Z] 6c39b5d3 || python n=1000000 d=1024 k=1000 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+[2026-11-28T19:59:31.710484Z] 6c39b5d3 || run=0 train_s=4.072 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+[2026-11-28T19:59:31.710495Z] 6c39b5d3 || run=1 train_s=0.167 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+[2026-11-28T19:59:31.710502Z] 6c39b5d3 || run=2 train_s=0.156 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+[2026-11-28T19:59:31.796148Z] 6c39b5d3 || FINISHED
+[2026-11-28T19:59:31.993089Z]          || INFO: resources exited successfully with a zero exit code
+[2026-11-28T19:59:32.000231Z]          || INFO: emeans-ptx-a100 was terminated: allocation stopped early after all resources exited: resources exited successfully with a zero exit code
+Task log stream ended. To reopen log stream, run: det task logs -f b46e1003-dfa5-4336-a6cb-d86d38c14906

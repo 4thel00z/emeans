@@ -1,0 +1,354 @@
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4090, 24564 MiB, 580.178.04
+== assign bench
+assign Plain k=10 batch=65536 d=1024: 0.267 ms, 5.0 useful TFLOP/s, 504 GB/s of x (bf16, f32 accumulate)
+assign Async k=10 batch=65536 d=1024: 0.238 ms, 5.6 useful TFLOP/s, 565 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10 batch=65536 d=1024: 0.238 ms, 5.6 useful TFLOP/s, 565 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10 batch=65536 d=1024: 0.134 ms, 10.0 useful TFLOP/s, 1002 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10 batch=65536 d=1024: 0.132 ms, 10.2 useful TFLOP/s, 1015 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10 batch=65536 d=1024: 0.137 ms, 9.8 useful TFLOP/s, 977 GB/s of x (bf16, f32 accumulate)
+assign Big2K64 k=10 batch=65536 d=1024: 0.234 ms, 5.7 useful TFLOP/s, 573 GB/s of x (bf16, f32 accumulate)
+assign Big3K64 k=10 batch=65536 d=1024: 0.209 ms, 6.4 useful TFLOP/s, 642 GB/s of x (bf16, f32 accumulate)
+assign Big64N k=10 batch=65536 d=1024: 0.133 ms, 10.1 useful TFLOP/s, 1009 GB/s of x (bf16, f32 accumulate)
+assign Big64N3 k=10 batch=65536 d=1024: 0.135 ms, 10.0 useful TFLOP/s, 998 GB/s of x (bf16, f32 accumulate)
+assign Plain k=50 batch=65536 d=1024: 0.267 ms, 25.2 useful TFLOP/s, 503 GB/s of x (bf16, f32 accumulate)
+assign Async k=50 batch=65536 d=1024: 0.240 ms, 28.0 useful TFLOP/s, 559 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=50 batch=65536 d=1024: 0.238 ms, 28.2 useful TFLOP/s, 563 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=50 batch=65536 d=1024: 0.135 ms, 49.6 useful TFLOP/s, 991 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=50 batch=65536 d=1024: 0.133 ms, 50.5 useful TFLOP/s, 1010 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=50 batch=65536 d=1024: 0.137 ms, 48.8 useful TFLOP/s, 976 GB/s of x (bf16, f32 accumulate)
+assign Big2K64 k=50 batch=65536 d=1024: 0.233 ms, 28.8 useful TFLOP/s, 576 GB/s of x (bf16, f32 accumulate)
+assign Big3K64 k=50 batch=65536 d=1024: 0.208 ms, 32.3 useful TFLOP/s, 647 GB/s of x (bf16, f32 accumulate)
+assign Big64N k=50 batch=65536 d=1024: 0.134 ms, 50.1 useful TFLOP/s, 1002 GB/s of x (bf16, f32 accumulate)
+assign Big64N3 k=50 batch=65536 d=1024: 0.135 ms, 49.6 useful TFLOP/s, 993 GB/s of x (bf16, f32 accumulate)
+assign Plain k=100 batch=65536 d=1024: 0.512 ms, 26.2 useful TFLOP/s, 262 GB/s of x (bf16, f32 accumulate)
+assign Async k=100 batch=65536 d=1024: 0.332 ms, 40.4 useful TFLOP/s, 404 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=100 batch=65536 d=1024: 0.306 ms, 43.8 useful TFLOP/s, 438 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=100 batch=65536 d=1024: 0.216 ms, 62.2 useful TFLOP/s, 622 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=100 batch=65536 d=1024: 0.210 ms, 63.8 useful TFLOP/s, 638 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=100 batch=65536 d=1024: 0.217 ms, 61.8 useful TFLOP/s, 618 GB/s of x (bf16, f32 accumulate)
+assign Big2K64 k=100 batch=65536 d=1024: 0.148 ms, 90.9 useful TFLOP/s, 909 GB/s of x (bf16, f32 accumulate)
+assign Big3K64 k=100 batch=65536 d=1024: 0.149 ms, 90.3 useful TFLOP/s, 903 GB/s of x (bf16, f32 accumulate)
+assign Big64N k=100 batch=65536 d=1024: 0.184 ms, 73.1 useful TFLOP/s, 731 GB/s of x (bf16, f32 accumulate)
+assign Big64N3 k=100 batch=65536 d=1024: 0.192 ms, 70.0 useful TFLOP/s, 700 GB/s of x (bf16, f32 accumulate)
+assign Plain k=1000 batch=65536 d=1024: 3.731 ms, 36.0 useful TFLOP/s, 36 GB/s of x (bf16, f32 accumulate)
+assign Async k=1000 batch=65536 d=1024: 1.758 ms, 76.3 useful TFLOP/s, 76 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=1000 batch=65536 d=1024: 1.681 ms, 79.8 useful TFLOP/s, 80 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=1000 batch=65536 d=1024: 1.284 ms, 104.6 useful TFLOP/s, 105 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=1000 batch=65536 d=1024: 1.375 ms, 97.6 useful TFLOP/s, 98 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=1000 batch=65536 d=1024: 1.375 ms, 97.6 useful TFLOP/s, 98 GB/s of x (bf16, f32 accumulate)
+assign Big2K64 k=1000 batch=65536 d=1024: 0.912 ms, 147.2 useful TFLOP/s, 147 GB/s of x (bf16, f32 accumulate)
+assign Big3K64 k=1000 batch=65536 d=1024: 0.936 ms, 143.3 useful TFLOP/s, 143 GB/s of x (bf16, f32 accumulate)
+assign Big64N k=1000 batch=65536 d=1024: 0.891 ms, 150.7 useful TFLOP/s, 151 GB/s of x (bf16, f32 accumulate)
+assign Big64N3 k=1000 batch=65536 d=1024: 1.039 ms, 129.2 useful TFLOP/s, 129 GB/s of x (bf16, f32 accumulate)
+assign Plain k=10000 batch=65536 d=1024: 36.779 ms, 36.5 useful TFLOP/s, 4 GB/s of x (bf16, f32 accumulate)
+assign Async k=10000 batch=65536 d=1024: 15.804 ms, 84.9 useful TFLOP/s, 8 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10000 batch=65536 d=1024: 15.780 ms, 85.1 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10000 batch=65536 d=1024: 12.887 ms, 104.1 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10000 batch=65536 d=1024: 13.017 ms, 103.1 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10000 batch=65536 d=1024: 13.284 ms, 101.0 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+assign Big2K64 k=10000 batch=65536 d=1024: 8.770 ms, 153.0 useful TFLOP/s, 15 GB/s of x (bf16, f32 accumulate)
+assign Big3K64 k=10000 batch=65536 d=1024: 9.012 ms, 148.9 useful TFLOP/s, 15 GB/s of x (bf16, f32 accumulate)
+assign Big64N k=10000 batch=65536 d=1024: 8.300 ms, 161.7 useful TFLOP/s, 16 GB/s of x (bf16, f32 accumulate)
+assign Big64N3 k=10000 batch=65536 d=1024: 9.653 ms, 139.0 useful TFLOP/s, 14 GB/s of x (bf16, f32 accumulate)
+== stats bench
+ptx cluster_stats removal=false: 0.347 ms per batch of 65536 rows, d=1024, k=1000
+ptx cluster_stats removal=true: 0.315 ms per batch of 65536 rows, d=1024, k=1000
+burn one-hot path removal=false: 4.655 ms per batch
+burn one-hot path removal=true: 11.691 ms per batch
+ptx cluster_stats removal=false: 1.091 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 1.524 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=false: 4.424 ms per batch of 262144 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 6.227 ms per batch of 262144 rows, d=1024, k=10000
+##### variant plaink64
+== --data ../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.275
+setup_s=0.122
+train_s=0.013
+host_s order=0.0006 upload=0.0001 capture=0.0003 revive=0.0114 (wait 0.0108, download 0.0002, apply 0.0003) tail=0.0003 graph_device=0.0076
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data ../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.279
+setup_s=0.122
+train_s=0.007
+host_s order=0.0006 upload=0.0002 capture=0.0002 revive=0.0054 (wait 0.0047, download 0.0002, apply 0.0004) tail=0.0003 graph_device=0.0035
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data ../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.276
+setup_s=0.122
+train_s=0.008
+host_s order=0.0006 upload=0.0001 capture=0.0002 revive=0.0057 (wait 0.0051, download 0.0002, apply 0.0004) tail=0.0003 graph_device=0.0036
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data ../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.272
+setup_s=0.130
+train_s=0.029
+host_s order=0.0003 upload=0.0002 capture=0.0003 revive=0.0243 (wait 0.0227, download 0.0003, apply 0.0014) tail=0.0029 graph_device=0.0154
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.264
+setup_s=0.058
+train_s=0.011
+host_s order=0.0026 upload=0.0006 capture=0.0002 revive=0.0050 (wait 0.0044, download 0.0002, apply 0.0002) tail=0.0015 graph_device=0.0033
+batch=16384 alpha0=1.0000
+objective=12761731.00
+splits=121
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.389
+setup_s=3.490
+train_s=0.188
+host_s order=0.0103 upload=0.0018 capture=0.0002 revive=0.1505 (wait 0.1493, download 0.0003, apply 0.0006) tail=0.0092 graph_device=0.1194
+step_phase gather 0.0063 ms
+step_phase prep 0.0064 ms
+step_phase assign 1.3848 ms
+step_phase objective 0.0418 ms
+step_phase stats 0.7783 ms
+step_phase update 0.0208 ms
+step_phase advance 0.0033 ms
+step_phase total 2.2418 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.410
+setup_s=3.483
+train_s=0.188
+host_s order=0.0095 upload=0.0022 capture=0.0002 revive=0.1512 (wait 0.1501, download 0.0003, apply 0.0006) tail=0.0092 graph_device=0.1199
+step_phase gather 0.0068 ms
+step_phase prep 0.0061 ms
+step_phase assign 1.3416 ms
+step_phase objective 0.0399 ms
+step_phase stats 0.7433 ms
+step_phase update 0.0207 ms
+step_phase advance 0.0028 ms
+step_phase total 2.1613 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.396
+setup_s=3.447
+train_s=0.185
+host_s order=0.0098 upload=0.0021 capture=0.0002 revive=0.1473 (wait 0.1461, download 0.0003, apply 0.0006) tail=0.0101 graph_device=0.1167
+step_phase gather 0.0065 ms
+step_phase prep 0.0065 ms
+step_phase assign 1.3837 ms
+step_phase objective 0.0418 ms
+step_phase stats 0.7802 ms
+step_phase update 0.0209 ms
+step_phase advance 0.0032 ms
+step_phase total 2.2428 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+##### variant big2k64
+== --data ../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.279
+setup_s=0.126
+train_s=0.013
+host_s order=0.0006 upload=0.0002 capture=0.0003 revive=0.0111 (wait 0.0105, download 0.0002, apply 0.0003) tail=0.0003 graph_device=0.0074
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data ../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.274
+setup_s=0.121
+train_s=0.007
+host_s order=0.0005 upload=0.0001 capture=0.0002 revive=0.0051 (wait 0.0045, download 0.0002, apply 0.0004) tail=0.0003 graph_device=0.0033
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data ../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.273
+setup_s=0.118
+train_s=0.007
+host_s order=0.0006 upload=0.0001 capture=0.0002 revive=0.0052 (wait 0.0045, download 0.0002, apply 0.0004) tail=0.0002 graph_device=0.0033
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data ../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.274
+setup_s=0.130
+train_s=0.026
+host_s order=0.0005 upload=0.0001 capture=0.0003 revive=0.0218 (wait 0.0202, download 0.0003, apply 0.0014) tail=0.0029 graph_device=0.0137
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.268
+setup_s=0.060
+train_s=0.015
+host_s order=0.0064 upload=0.0006 capture=0.0002 revive=0.0048 (wait 0.0042, download 0.0002, apply 0.0002) tail=0.0016 graph_device=0.0032
+batch=16384 alpha0=1.0000
+objective=12761731.00
+splits=121
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.389
+setup_s=3.474
+train_s=0.139
+host_s order=0.0106 upload=0.0022 capture=0.0002 revive=0.1044 (wait 0.1032, download 0.0003, apply 0.0006) tail=0.0094 graph_device=0.0824
+step_phase gather 0.0067 ms
+step_phase prep 0.0063 ms
+step_phase assign 0.9938 ms
+step_phase objective 0.0396 ms
+step_phase stats 0.7805 ms
+step_phase update 0.0210 ms
+step_phase advance 0.0035 ms
+step_phase total 1.8514 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.421
+setup_s=3.483
+train_s=0.129
+host_s order=0.0079 upload=0.0021 capture=0.0002 revive=0.0989 (wait 0.0977, download 0.0003, apply 0.0006) tail=0.0092 graph_device=0.0780
+step_phase gather 0.0066 ms
+step_phase prep 0.0064 ms
+step_phase assign 0.9940 ms
+step_phase objective 0.0393 ms
+step_phase stats 0.7798 ms
+step_phase update 0.0209 ms
+step_phase advance 0.0031 ms
+step_phase total 1.8501 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.431
+setup_s=3.510
+train_s=0.132
+host_s order=0.0100 upload=0.0024 capture=0.0002 revive=0.0989 (wait 0.0977, download 0.0003, apply 0.0006) tail=0.0094 graph_device=0.0780
+step_phase gather 0.0064 ms
+step_phase prep 0.0068 ms
+step_phase assign 0.9953 ms
+step_phase objective 0.0395 ms
+step_phase stats 0.7802 ms
+step_phase update 0.0211 ms
+step_phase advance 0.0031 ms
+step_phase total 1.8524 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+##### variant big64n
+== --data ../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=10 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.279
+setup_s=0.126
+train_s=0.013
+host_s order=0.0005 upload=0.0002 capture=0.0003 revive=0.0110 (wait 0.0104, download 0.0002, apply 0.0003) tail=0.0003 graph_device=0.0073
+batch=2048 alpha0=1.0000
+objective=31159.56
+splits=13
+== --data ../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.277
+setup_s=0.124
+train_s=0.007
+host_s order=0.0006 upload=0.0001 capture=0.0002 revive=0.0050 (wait 0.0044, download 0.0002, apply 0.0004) tail=0.0003 graph_device=0.0033
+batch=2048 alpha0=1.0000
+objective=27691.40
+splits=61
+== --data ../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=100 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.272
+setup_s=0.114
+train_s=0.007
+host_s order=0.0006 upload=0.0001 capture=0.0002 revive=0.0053 (wait 0.0047, download 0.0002, apply 0.0004) tail=0.0002 graph_device=0.0034
+batch=2048 alpha0=0.7651
+objective=26244.47
+splits=184
+== --data ../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+backend=cuda algo=ptx n=30393 d=1024 k=1000 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.285
+setup_s=0.134
+train_s=0.028
+host_s order=0.0006 upload=0.0002 capture=0.0003 revive=0.0234 (wait 0.0217, download 0.0003, apply 0.0014) tail=0.0029 graph_device=0.0148
+batch=2048 alpha0=0.2642
+objective=21097.57
+splits=1341
+== --data data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+backend=cuda algo=ptx n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+upload_s=0.265
+setup_s=0.061
+train_s=0.011
+host_s order=0.0029 upload=0.0005 capture=0.0002 revive=0.0049 (wait 0.0043, download 0.0002, apply 0.0002) tail=0.0014 graph_device=0.0033
+batch=16384 alpha0=1.0000
+objective=12761731.00
+splits=121
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.424
+setup_s=3.532
+train_s=0.139
+host_s order=0.0098 upload=0.0020 capture=0.0002 revive=0.1056 (wait 0.1043, download 0.0003, apply 0.0006) tail=0.0098 graph_device=0.0832
+step_phase gather 0.0061 ms
+step_phase prep 0.0069 ms
+step_phase assign 0.9164 ms
+step_phase objective 0.0389 ms
+step_phase stats 0.7454 ms
+step_phase update 0.0208 ms
+step_phase advance 0.0034 ms
+step_phase total 1.7380 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.416
+setup_s=3.503
+train_s=0.139
+host_s order=0.0098 upload=0.0024 capture=0.0002 revive=0.1054 (wait 0.1043, download 0.0003, apply 0.0006) tail=0.0093 graph_device=0.0832
+step_phase gather 0.0074 ms
+step_phase prep 0.0064 ms
+step_phase assign 0.9813 ms
+step_phase objective 0.0410 ms
+step_phase stats 0.7775 ms
+step_phase update 0.0212 ms
+step_phase advance 0.0031 ms
+step_phase total 1.8379 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+== --data data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx --profile 20
+backend=cuda algo=ptx n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+upload_s=3.389
+setup_s=3.481
+train_s=0.138
+host_s order=0.0092 upload=0.0021 capture=0.0002 revive=0.1055 (wait 0.1043, download 0.0003, apply 0.0006) tail=0.0093 graph_device=0.0832
+step_phase gather 0.0070 ms
+step_phase prep 0.0065 ms
+step_phase assign 0.9809 ms
+step_phase objective 0.0409 ms
+step_phase stats 0.7788 ms
+step_phase update 0.0212 ms
+step_phase advance 0.0032 ms
+step_phase total 1.8386 ms over 20 steps
+batch=65536 alpha0=1.0000
+objective=1023226240.00
+splits=531
+FINISHED

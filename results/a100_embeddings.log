@@ -1,0 +1,57 @@
+[2026-11-28T02:07:42.215844Z]          || INFO: Scheduling emeans-embeddings (id: 23e7ebe5-51e3-4da0-98dd-d7ad0e9ec4ed.1)
+[2026-11-28T02:07:42.712781Z]          || INFO: emeans-embeddings was assigned to an agent
+INFO: image already found, skipping pull phase: <cluster image>
+INFO: copying files to container: /
+INFO: copying files to container: /run/scheduler
+INFO: copying files to container: /
+INFO: copying files to container: /
+INFO: copying files to container: /
+[2026-11-28T02:07:43.355215Z]          || INFO: Resources for emeans-embeddings have started
+NVIDIA A100-SXM4-80GB
+== embeddings k=50 spherical 5 epochs seed 42 f32
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.455
+train_s=1.809
+batch=2048 alpha0=1.0000
+objective=27716.05
+epoch_objectives=[29759.716796875, 28577.83984375, 28246.107421875, 28037.802734375, 27864.810546875]
+splits=74
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.395
+train_s=0.779
+batch=2048 alpha0=1.0000
+objective=27716.05
+epoch_objectives=[29759.716796875, 28577.83984375, 28246.107421875, 28037.802734375, 27864.810546875]
+splits=74
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=F32
+upload_s=0.385
+train_s=0.774
+batch=2048 alpha0=1.0000
+objective=27716.05
+epoch_objectives=[29759.716796875, 28577.83984375, 28246.107421875, 28037.802734375, 27864.810546875]
+splits=74
+== embeddings bf16
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=Bf16
+upload_s=0.410
+train_s=1.311
+batch=2048 alpha0=1.0000
+objective=27648.23
+epoch_objectives=[29744.9609375, 28565.005859375, 28182.76953125, 27950.55859375, 27786.841796875]
+splits=58
+backend=cuda algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42 precision=Bf16
+upload_s=0.407
+train_s=0.988
+batch=2048 alpha0=1.0000
+objective=27648.23
+epoch_objectives=[29744.9609375, 28565.005859375, 28182.76953125, 27950.55859375, 27786.841796875]
+splits=58
+== embeddings lloyd 25
+backend=cuda algo=lloyd n=30393 d=1024 k=50 epochs=25 spherical=true seed=42 precision=F32
+upload_s=0.402
+train_s=0.553
+objective=27667.30
+epoch_objectives=[39353.546875, 29591.90234375, 28553.177734375, 28212.44921875, 28051.95703125, 27950.08984375, 27884.7578125, 27846.64453125, 27819.45703125, 27796.171875, 27774.80078125, 27754.390625, 27736.73828125, 27722.9296875, 27713.2421875, 27705.53125, 27698.94140625, 27692.9296875, 27686.73046875, 27681.52734375, 27677.6484375, 27674.6640625, 27672.015625, 27670.171875, 27668.6484375]
+splits=0
+FINISHED
+[2026-11-28T02:07:56.612509Z]          || INFO: resources exited successfully with a zero exit code
+[2026-11-28T02:07:56.618446Z]          || INFO: emeans-embeddings was terminated: allocation stopped early after all resources exited: resources exited successfully with a zero exit code

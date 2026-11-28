@@ -1,0 +1,229 @@
+== assign bench (all variants)
+assign Plain k=10 batch=65536 d=1024: 0.268 ms, 5.0 useful TFLOP/s, 500 GB/s of x (bf16, f32 accumulate)
+assign Async k=10 batch=65536 d=1024: 0.238 ms, 5.6 useful TFLOP/s, 564 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10 batch=65536 d=1024: 0.237 ms, 5.7 useful TFLOP/s, 566 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10 batch=65536 d=1024: 0.134 ms, 10.0 useful TFLOP/s, 1002 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10 batch=65536 d=1024: 0.132 ms, 10.2 useful TFLOP/s, 1017 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10 batch=65536 d=1024: 0.137 ms, 9.8 useful TFLOP/s, 980 GB/s of x (bf16, f32 accumulate)
+assign Plain k=50 batch=65536 d=1024: 0.267 ms, 25.1 useful TFLOP/s, 503 GB/s of x (bf16, f32 accumulate)
+assign Async k=50 batch=65536 d=1024: 0.240 ms, 28.0 useful TFLOP/s, 559 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=50 batch=65536 d=1024: 0.238 ms, 28.1 useful TFLOP/s, 563 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=50 batch=65536 d=1024: 0.135 ms, 49.6 useful TFLOP/s, 992 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=50 batch=65536 d=1024: 0.133 ms, 50.5 useful TFLOP/s, 1010 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=50 batch=65536 d=1024: 0.137 ms, 48.8 useful TFLOP/s, 976 GB/s of x (bf16, f32 accumulate)
+assign Plain k=100 batch=65536 d=1024: 0.513 ms, 26.2 useful TFLOP/s, 262 GB/s of x (bf16, f32 accumulate)
+assign Async k=100 batch=65536 d=1024: 0.331 ms, 40.5 useful TFLOP/s, 405 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=100 batch=65536 d=1024: 0.306 ms, 43.8 useful TFLOP/s, 438 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=100 batch=65536 d=1024: 0.216 ms, 62.1 useful TFLOP/s, 621 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=100 batch=65536 d=1024: 0.210 ms, 63.9 useful TFLOP/s, 639 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=100 batch=65536 d=1024: 0.217 ms, 61.8 useful TFLOP/s, 618 GB/s of x (bf16, f32 accumulate)
+assign Plain k=1000 batch=65536 d=1024: 3.702 ms, 36.3 useful TFLOP/s, 36 GB/s of x (bf16, f32 accumulate)
+assign Async k=1000 batch=65536 d=1024: 1.702 ms, 78.8 useful TFLOP/s, 79 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=1000 batch=65536 d=1024: 1.672 ms, 80.3 useful TFLOP/s, 80 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=1000 batch=65536 d=1024: 1.280 ms, 104.9 useful TFLOP/s, 105 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=1000 batch=65536 d=1024: 1.358 ms, 98.8 useful TFLOP/s, 99 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=1000 batch=65536 d=1024: 1.371 ms, 97.9 useful TFLOP/s, 98 GB/s of x (bf16, f32 accumulate)
+assign Plain k=10000 batch=65536 d=1024: 36.775 ms, 36.5 useful TFLOP/s, 4 GB/s of x (bf16, f32 accumulate)
+assign Async k=10000 batch=65536 d=1024: 15.599 ms, 86.0 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+assign Deep4 k=10000 batch=65536 d=1024: 15.703 ms, 85.5 useful TFLOP/s, 9 GB/s of x (bf16, f32 accumulate)
+assign PlainK64 k=10000 batch=65536 d=1024: 12.751 ms, 105.3 useful TFLOP/s, 11 GB/s of x (bf16, f32 accumulate)
+assign Async2K64 k=10000 batch=65536 d=1024: 12.956 ms, 103.6 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+assign Deep3K64 k=10000 batch=65536 d=1024: 13.077 ms, 102.6 useful TFLOP/s, 10 GB/s of x (bf16, f32 accumulate)
+== stats bench
+ptx cluster_stats removal=false: 0.326 ms per batch of 65536 rows, d=1024, k=1000
+ptx cluster_stats removal=true: 0.324 ms per batch of 65536 rows, d=1024, k=1000
+burn one-hot path removal=false: 4.644 ms per batch
+burn one-hot path removal=true: 11.775 ms per batch
+ptx cluster_stats removal=false: 1.051 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 1.230 ms per batch of 65536 rows, d=1024, k=10000
+ptx cluster_stats removal=false: 4.261 ms per batch of 262144 rows, d=1024, k=10000
+ptx cluster_stats removal=true: 5.029 ms per batch of 262144 rows, d=1024, k=10000
+##### variant plaink64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.019
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.122
+train_s=0.020
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.009
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.009
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.127
+train_s=0.009
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.122
+train_s=0.009
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.128
+train_s=0.029
+objective=21099.80
+splits=1355
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.134
+train_s=0.029
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.133
+train_s=0.011
+objective=12761731.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.058
+train_s=0.013
+objective=12761731.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.512
+train_s=0.200
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.488
+train_s=0.205
+objective=1023226240.00
+splits=531
+##### variant async2k64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.120
+train_s=0.018
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.125
+train_s=0.019
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.008
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.008
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.125
+train_s=0.007
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.126
+train_s=0.007
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.130
+train_s=0.022
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.135
+train_s=0.022
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.063
+train_s=0.013
+objective=12761731.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.058
+train_s=0.013
+objective=12761731.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.486
+train_s=0.183
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.481
+train_s=0.179
+objective=1023226240.00
+splits=531
+##### variant deep3k64
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.127
+train_s=0.018
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 10 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.125
+train_s=0.020
+objective=31159.56
+splits=13
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.124
+train_s=0.008
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.127
+train_s=0.008
+objective=27691.40
+splits=61
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.122
+train_s=0.007
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 100 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.120
+train_s=0.007
+objective=26244.47
+splits=184
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.129
+train_s=0.022
+objective=21097.57
+splits=1341
+== --data $ROOT/../embeddings_f32.npy --k 1000 --epochs 5 --seed 42 --spherical --algo ptx
+setup_s=0.129
+train_s=0.022
+objective=21097.57
+splits=1341
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.063
+train_s=0.013
+objective=12761731.00
+splits=121
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo ptx
+setup_s=0.057
+train_s=0.013
+objective=12761731.00
+splits=121
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.508
+train_s=0.182
+objective=1023226240.00
+splits=531
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo ptx
+setup_s=3.478
+train_s=0.190
+objective=1023226240.00
+splits=531
+##### burn path
+== --data $ROOT/../embeddings_f32.npy --k 50 --epochs 5 --seed 42 --spherical --algo emeans
+train_s=1.003
+objective=27716.04
+splits=74
+FINISHED

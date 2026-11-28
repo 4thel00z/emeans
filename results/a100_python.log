@@ -1,0 +1,26 @@
+[2026-11-28T01:56:27.259868Z]          || INFO: Scheduling emeans-bench-python (id: 16a396ab-c65a-45cd-a3bf-6a956178ac49.1)
+[2026-11-28T01:56:27.384550Z]          || INFO: emeans-bench-python was assigned to an agent
+INFO: image already found, skipping pull phase: <cluster image>
+INFO: copying files to container: /
+INFO: copying files to container: /run/scheduler
+INFO: copying files to container: /
+INFO: copying files to container: /
+INFO: copying files to container: /
+[2026-11-28T01:56:28.022747Z]          || INFO: Resources for emeans-bench-python have started
+NVIDIA A100-SXM4-80GB
+/usr/bin/gcc
+2.15.0+cu132 3.9.0 True
+python n=30393 d=1024 k=50 epochs=5.0 spherical=True gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=13.479 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+run=1 train_s=0.037 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+run=2 train_s=0.035 moving_objective=27842.57 final_objective=27676.75 splits=72 backend=triton
+python n=200000 d=64 k=500 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=5.693 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+run=1 train_s=0.030 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+run=2 train_s=0.028 moving_objective=12817705.29 final_objective=12762749.20 splits=125 backend=triton
+python n=1000000 d=1024 k=1000 epochs=5 spherical=False gpu=NVIDIA A100-SXM4-80GB
+run=0 train_s=3.871 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+run=1 train_s=0.177 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+run=2 train_s=0.156 moving_objective=1025202860.12 final_objective=1023135833.77 splits=498 backend=triton
+[2026-11-28T01:59:04.801306Z]          || INFO: resources exited successfully with a zero exit code
+[2026-11-28T01:59:04.809075Z]          || INFO: emeans-bench-python was terminated: allocation stopped early after all resources exited: resources exited successfully with a zero exit code

@@ -1,0 +1,7 @@
+backend=wgpu algo=emeans n=30393 d=1024 k=50 epochs=5 spherical=true seed=42
+train_s=1.217
+objective=27705.03
+epoch_objectives=[29742.046875, 28529.748046875, 28284.044921875, 28079.505859375, 27881.4453125]
+splits=75
+train_s=0.592 (second run)
+train_s=0.602 (third run)

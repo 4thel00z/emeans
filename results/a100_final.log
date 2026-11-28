@@ -1,0 +1,142 @@
+[2026-11-28T02:04:10.492228Z]          || INFO: Scheduling emeans-final (id: 23c5404b-6eed-4270-99c8-6d1a79a8c8e8.1)
+[2026-11-28T02:04:10.953428Z]          || INFO: emeans-final was assigned to an agent
+INFO: image already found, skipping pull phase: <cluster image>
+INFO: copying files to container: /
+INFO: copying files to container: /run/scheduler
+INFO: copying files to container: /
+INFO: copying files to container: /
+INFO: copying files to container: /
+[2026-11-28T02:04:11.592134Z]          || INFO: Resources for emeans-final have started
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-80GB, 81920 MiB, 580.178.04
+== $ROOT/out6/tests/parity-8db108e4220f3ed5
+test final_objective_within_one_percent_of_python ... sph_small: rust 900.80 python 900.37 ratio 1.00048 splits 12 (python 15)
+l2_small: rust 246780.16 python 246982.86 ratio 0.99918 splits 15 (python 14)
+l2_lowd: rust 54869.71 python 54912.82 ratio 0.99921 splits 27 (python 25)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.80s
+== $ROOT/out6/tests/properties-118e7cdcd90d4e6b
+test no_empty_clusters_after_training ... sph_small: splits 12 final-assignment empty clusters 0
+l2_small: splits 15 final-assignment empty clusters 0
+l2_lowd: splits 25 final-assignment empty clusters 0
+test non_finite_input_is_reported_behind_the_flag ... ok
+test ragged_buffer_is_rejected ... ok
+test reduced_precision_stays_close_to_f32 ... Bf16: 901.92 vs f32 900.80
+F16: 900.31 vs f32 900.80
+test rejects_bad_shapes ... ok
+test same_seed_same_result ... ok
+test small_blocks_match_one_block ... ok
+test spherical_centroids_have_unit_norm ... ok
+test variants_train_without_error ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.86s
+== $ROOT/out6/tests/schedule-b3d8c715a433af09
+test schedule_matches_python_reference ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+== embeddings k=50 spherical 5 epochs seed 42 (f32)
+error: I/O error: No such file or directory (os error 2)
+error: I/O error: No such file or directory (os error 2)
+error: I/O error: No such file or directory (os error 2)
+== embeddings bf16
+== embeddings lloyd 25
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=2.068
+batch=16384 alpha0=1.0000
+objective=12761661.00
+splits=120
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=1.029
+batch=16384 alpha0=1.0000
+objective=12761661.00
+splits=120
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=1.051
+batch=16384 alpha0=1.0000
+objective=12761661.00
+splits=120
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo emeans --precision bf16
+backend=cuda algo=emeans n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=Bf16
+train_s=1.489
+batch=16384 alpha0=1.0000
+objective=12762128.00
+splits=126
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo emeans --revival off
+backend=cuda algo=emeans n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=0.612
+batch=16384 alpha0=1.0000
+objective=27133208.00
+splits=0
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=0.595
+objective=27236857.00
+splits=0
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 5 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=200000 d=64 k=500 epochs=5 spherical=false seed=42 precision=F32
+train_s=0.542
+objective=27236857.00
+splits=0
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 25 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=200000 d=64 k=500 epochs=25 spherical=false seed=42 precision=F32
+train_s=1.690
+objective=27233422.50
+splits=0
+== --data $ROOT/data_200k_64.npy --k 500 --epochs 25 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=200000 d=64 k=500 epochs=25 spherical=false seed=42 precision=F32
+train_s=1.692
+objective=27233422.50
+splits=0
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=4.515
+batch=65536 alpha0=1.0000
+objective=1023220352.00
+splits=536
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=4.093
+batch=65536 alpha0=1.0000
+objective=1023220352.00
+splits=536
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=4.093
+batch=65536 alpha0=1.0000
+objective=1023220352.00
+splits=536
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans --precision bf16
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=Bf16
+train_s=4.280
+batch=65536 alpha0=1.0000
+objective=1023221120.00
+splits=497
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo emeans --revival off
+backend=cuda algo=emeans n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=2.193
+batch=65536 alpha0=1.0000
+objective=3294351872.00
+splits=0
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=2.856
+objective=3329005992.00
+splits=0
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 5 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=1000000 d=1024 k=1000 epochs=5 spherical=false seed=42 precision=F32
+train_s=2.870
+objective=3329005992.00
+splits=0
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 25 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=1000000 d=1024 k=1000 epochs=25 spherical=false seed=42 precision=F32
+train_s=13.373
+objective=3328997184.00
+splits=0
+== --data $ROOT/data_1m_1024.npy --k 1000 --epochs 25 --seed 42 --algo lloyd
+backend=cuda algo=lloyd n=1000000 d=1024 k=1000 epochs=25 spherical=false seed=42 precision=F32
+train_s=13.418
+objective=3328997184.00
+splits=0
+FINISHED
+[2026-11-28T02:07:07.305466Z]          || INFO: resources exited successfully with a zero exit code
+[2026-11-28T02:07:07.311974Z]          || INFO: emeans-final was terminated: allocation stopped early after all resources exited: resources exited successfully with a zero exit code

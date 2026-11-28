@@ -1,0 +1,5 @@
+target/
+reference/
+*.pt
+.DS_Store
+.scratch/
