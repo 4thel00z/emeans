@@ -2179,7 +2179,7 @@ dependencies = [
  "cudarc",
  "ndarray 0.16.1",
  "ndarray-npy",
- "rand 0.9.5",
+ "rand 0.10.4",
  "rand_distr 0.5.1",
  "rand_pcg 0.9.0",
  "serde_json",
