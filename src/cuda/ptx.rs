@@ -44,7 +44,7 @@ DONE:
 }
 
 const THREADS: usize = 256;
-const UNROLL: usize = 4;
+const UNROLL: usize = 2;
 
 /// Output row width of [`cluster_stats`]: sums, count, then axis statistic and cost with removal.
 pub fn stats_width(d: usize, removal: bool) -> usize {
@@ -70,6 +70,90 @@ impl Text {
     }
 }
 
+/// Accumulates the `n` compacted rows starting at `%m` of the shared list and advances `%m`.
+/// With `removal`, the `n` axis projections share one block reduction.
+fn match_rows(t: &mut Text, n: usize, d: usize, removal: bool) {
+    let cols = d.div_ceil(THREADS);
+    for i in 0..n {
+        t.line(format!("add.u32 %tmp, %m, {i};"));
+        t.line("shl.b32 %tmp, %tmp, 2;");
+        t.line("add.u32 %tmp, %slist, %tmp;");
+        t.line(format!("ld.shared.u32 %pl{i}, [%tmp];"));
+    }
+    for i in 0..n {
+        t.line(format!("mul.wide.u32 %rdt, %pl{i}, 4;"));
+        t.line("add.s64 %rdt, %ids, %rdt;");
+        t.line(format!("ld.global.u32 %idl{i}, [%rdt];"));
+    }
+    for i in 0..n {
+        t.line(format!("mul.wide.u32 %rdr{i}, %idl{i}, {d};"));
+        t.line("cvt.u64.u32 %rdt, %t;");
+        t.line(format!("add.s64 %rdr{i}, %rdr{i}, %rdt;"));
+        t.line(format!("shl.b64 %rdr{i}, %rdr{i}, 2;"));
+        t.line(format!("add.s64 %rdr{i}, %rows, %rdr{i};"));
+        for c in 0..cols {
+            t.line(format!("mov.f32 %xr{i}_{c}, 0f00000000;"));
+            t.line(format!(
+                "@%pc{c} ld.global.f32 %xr{i}_{c}, [%rdr{i}+{}];",
+                THREADS * c * 4
+            ));
+        }
+        if removal {
+            t.line(format!("mul.wide.u32 %rdt, %pl{i}, 4;"));
+            t.line("add.s64 %rdt, %margin, %rdt;");
+            t.line(format!("ld.global.f32 %cfr{i}, [%rdt];"));
+        }
+    }
+    if removal {
+        for i in 0..n {
+            t.line(format!("mov.f32 %part{i}, 0f00000000;"));
+            for c in 0..cols {
+                t.line(format!("sub.f32 %ym, %xr{i}_{c}, %cen{c};"));
+                t.line(format!("fma.rn.f32 %part{i}, %ym, %axs{c}, %part{i};"));
+            }
+        }
+        for delta in [16, 8, 4, 2, 1] {
+            for i in 0..n {
+                t.line(format!(
+                    "shfl.sync.bfly.b32 %other, %part{i}, {delta}, 31, 0xffffffff;"
+                ));
+                t.line(format!("add.f32 %part{i}, %part{i}, %other;"));
+            }
+        }
+        t.line("shl.b32 %tmp, %warp, 2;");
+        t.line("add.u32 %tmp, %sred, %tmp;");
+        for i in 0..n {
+            t.line(format!("@%p4 st.shared.f32 [%tmp+{}], %part{i};", i * 32));
+        }
+        t.line("bar.sync 0;");
+        for i in 0..n {
+            t.line(format!("ld.shared.f32 %pis{i}, [sh_red+{}];", i * 32));
+            for w in 1..8 {
+                t.line(format!(
+                    "ld.shared.f32 %other, [sh_red+{}];",
+                    i * 32 + w * 4
+                ));
+                t.line(format!("add.f32 %pis{i}, %pis{i}, %other;"));
+            }
+        }
+        t.line("bar.sync 0;");
+    }
+    for i in 0..n {
+        for c in 0..cols {
+            t.line(format!("add.f32 %acc{c}, %acc{c}, %xr{i}_{c};"));
+            if !removal {
+                continue;
+            }
+            t.line(format!("sub.f32 %ym, %xr{i}_{c}, %cen{c};"));
+            t.line(format!("fma.rn.f32 %axa{c}, %pis{i}, %ym, %axa{c};"));
+        }
+        if removal {
+            t.line(format!("add.f32 %cost, %cost, %cfr{i};"));
+        }
+    }
+    t.line(format!("add.u32 %m, %m, {n};"));
+}
+
 pub fn cluster_stats_name(d: usize, removal: bool) -> String {
     format!("cluster_stats_d{d}_r{}", u8::from(removal))
 }
@@ -89,24 +173,24 @@ pub fn cluster_stats(d: usize, removal: bool) -> String {
         cluster_stats_name(d, removal)
     ));
     t.line(".reg .pred %p<8>;");
-    t.line(".reg .pred %pq;");
-    t.line(format!(".reg .pred %pu<{UNROLL}>;"));
     t.line(format!(".reg .b32 %pl<{UNROLL}>, %idl<{UNROLL}>;"));
     t.line(format!(".reg .b64 %rdr<{UNROLL}>;"));
-    t.line(format!(".reg .f32 %cfr<{UNROLL}>;"));
+    t.line(format!(
+        ".reg .f32 %cfr<{UNROLL}>, %part<{UNROLL}>, %pis<{UNROLL}>;"
+    ));
     for i in 0..UNROLL {
         t.line(format!(".reg .f32 %xr{i}_<{cols}>;"));
     }
     t.line(format!(".reg .pred %pc<{cols}>;"));
     t.line(".reg .b32 %j, %t, %lane, %warp, %b, %base, %pos, %lab, %ballot, %wcnt, %lower, %woff, %total, %m, %p, %id, %count, %lt, %tmp, %tmp2, %slist, %sred, %swarp, %w0, %w1, %w2, %w3, %w4, %w5, %w6, %w7;");
     t.line(".reg .b64 %rows, %ids, %labels, %cent, %axes, %margin, %out, %rdrow, %rdcen, %rdax, %rdout, %rdt;");
-    t.line(".reg .f32 %partial, %other, %pi, %cost, %zero, %cf, %ym;");
+    t.line(".reg .f32 %other, %cost, %zero, %cf, %ym;");
     t.line(format!(
-        ".reg .f32 %acc<{cols}>, %axa<{cols}>, %cen<{cols}>, %axs<{cols}>, %xs<{cols}>;"
+        ".reg .f32 %acc<{cols}>, %axa<{cols}>, %cen<{cols}>, %axs<{cols}>;"
     ));
     t.line(".shared .align 4 .b32 sh_warp[8];");
     t.line(format!(".shared .align 4 .b32 sh_list[{THREADS}];"));
-    t.line(".shared .align 4 .b32 sh_red[8];");
+    t.line(format!(".shared .align 4 .b32 sh_red[{}];", 8 * UNROLL));
     t.line("ld.param.u64 %rows, [rows_ptr];");
     t.line("ld.param.u64 %ids, [ids_ptr];");
     t.line("ld.param.u64 %labels, [labels_ptr];");
@@ -193,81 +277,13 @@ pub fn cluster_stats(d: usize, removal: bool) -> String {
     t.label("MATCH");
     t.line("setp.ge.u32 %p6, %m, %total;");
     t.line("@%p6 bra MATCH_END;");
-    for i in 0..UNROLL {
-        t.line(format!("add.u32 %tmp, %m, {i};"));
-        t.line(format!("setp.lt.u32 %pu{i}, %tmp, %total;"));
-        t.line("shl.b32 %tmp, %tmp, 2;");
-        t.line("add.u32 %tmp, %slist, %tmp;");
-        t.line(format!("mov.u32 %pl{i}, 0;"));
-        t.line(format!("@%pu{i} ld.shared.u32 %pl{i}, [%tmp];"));
-    }
-    for i in 0..UNROLL {
-        t.line(format!("mul.wide.u32 %rdt, %pl{i}, 4;"));
-        t.line("add.s64 %rdt, %ids, %rdt;");
-        t.line(format!("mov.u32 %idl{i}, 0;"));
-        t.line(format!("@%pu{i} ld.global.u32 %idl{i}, [%rdt];"));
-    }
-    for i in 0..UNROLL {
-        t.line(format!("mul.wide.u32 %rdr{i}, %idl{i}, {d};"));
-        t.line("cvt.u64.u32 %rdt, %t;");
-        t.line(format!("add.s64 %rdr{i}, %rdr{i}, %rdt;"));
-        t.line(format!("shl.b64 %rdr{i}, %rdr{i}, 2;"));
-        t.line(format!("add.s64 %rdr{i}, %rows, %rdr{i};"));
-        for c in 0..cols {
-            t.line(format!("mov.f32 %xr{i}_{c}, 0f00000000;"));
-            t.line(format!("and.pred %pq, %pu{i}, %pc{c};"));
-            t.line(format!(
-                "@%pq ld.global.f32 %xr{i}_{c}, [%rdr{i}+{}];",
-                THREADS * c * 4
-            ));
-        }
-        if removal {
-            t.line(format!("mov.f32 %cfr{i}, 0f00000000;"));
-            t.line(format!("mul.wide.u32 %rdt, %pl{i}, 4;"));
-            t.line("add.s64 %rdt, %margin, %rdt;");
-            t.line(format!("@%pu{i} ld.global.f32 %cfr{i}, [%rdt];"));
-        }
-    }
-    for i in 0..UNROLL {
-        if i > 0 {
-            t.line(format!("@!%pu{i} bra MATCH_NEXT;"));
-        }
-        t.line("mov.f32 %partial, 0f00000000;");
-        for c in 0..cols {
-            t.line(format!("add.f32 %acc{c}, %acc{c}, %xr{i}_{c};"));
-            if removal {
-                t.line(format!("sub.f32 %ym, %xr{i}_{c}, %cen{c};"));
-                t.line(format!("fma.rn.f32 %partial, %ym, %axs{c}, %partial;"));
-            }
-        }
-        if removal {
-            t.line("shfl.sync.bfly.b32 %other, %partial, 16, 31, 0xffffffff;");
-            t.line("add.f32 %partial, %partial, %other;");
-            for delta in [8, 4, 2, 1] {
-                t.line(format!(
-                    "shfl.sync.bfly.b32 %other, %partial, {delta}, 31, 0xffffffff;"
-                ));
-                t.line("add.f32 %partial, %partial, %other;");
-            }
-            t.line("shl.b32 %tmp, %warp, 2;");
-            t.line("add.u32 %tmp, %sred, %tmp;");
-            t.line("@%p4 st.shared.f32 [%tmp], %partial;");
-            t.line("bar.sync 0;");
-            t.line("ld.shared.f32 %pi, [sh_red];");
-            for w in 1..8 {
-                t.line(format!("ld.shared.f32 %other, [sh_red+{}];", w * 4));
-                t.line("add.f32 %pi, %pi, %other;");
-            }
-            t.line("bar.sync 0;");
-            for c in 0..cols {
-                t.line(format!("sub.f32 %ym, %xr{i}_{c}, %cen{c};"));
-                t.line(format!("fma.rn.f32 %axa{c}, %pi, %ym, %axa{c};"));
-            }
-            t.line(format!("add.f32 %cost, %cost, %cfr{i};"));
-        }
-    }
-    t.label("MATCH_NEXT");
-    t.line(format!("add.u32 %m, %m, {UNROLL};"));
+    t.line("sub.u32 %tmp2, %total, %m;");
+    t.line(format!("setp.lt.u32 %p6, %tmp2, {UNROLL};"));
+    t.line("@%p6 bra MATCH_ONE;");
+    match_rows(&mut t, UNROLL, d, removal);
+    t.line("bra MATCH;");
+    t.label("MATCH_ONE");
+    match_rows(&mut t, 1, d, removal);
     t.line("bra MATCH;");
     t.label("MATCH_END");
     t.line("add.u32 %count, %count, %total;");
