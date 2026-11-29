@@ -4,7 +4,6 @@
     ".": {
       "release-type": "rust",
       "package-name": "emeans-gpu",
-      "release-as": "0.1.0",
       "include-component-in-tag": false,
       "pull-request-title-pattern": "chore: release ${version}"
     }
